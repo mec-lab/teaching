@@ -9,6 +9,7 @@ Live at https://mec-lab.github.io/teaching/2027/EvolRobo/
 | The coding tree, session names, CS5060 names | `data/coding.json` |
 | One coding session's instructions | `sessions/NN.json` (two digits, e.g. `sessions/05.json`) |
 | How the page looks or behaves | `index.html` |
+| The schedule table (built from the same `data/` files; only the final-presentations row is written in it) | `schedule.html` |
 
 A session with no file shows "Instructions for this session are not posted yet."
 A session file holds: `draft`, `picture`, `parts` and `quizIntro`. Each part is one piece of

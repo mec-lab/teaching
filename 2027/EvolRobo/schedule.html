@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolutionary robotics schedule: table</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+/* The schedule as one plain table. Colours, fonts and the row of links are the same as index.html. */
+:root {
+  --paper: #ffffff;
+  --ink: #16191d;
+  --muted: #5f6770;
+  --rule: #c9ced4;
+  --accent: #1d4f91;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14171a; --ink: #e8eaed; --muted: #9aa3ad; --rule: #454c54; --accent: #8ab4ee; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #14171a; --ink: #e8eaed; --muted: #9aa3ad; --rule: #454c54; --accent: #8ab4ee; color-scheme: dark;
+}
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); }
+header { padding: 14px 20px; font-size: 14px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+nav a { color: var(--muted); text-decoration: none; padding-bottom: 2px; border-bottom: 1.5px solid transparent; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+nav a:focus-visible, td a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+main { padding: 10px 20px 40px; }
+h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#times { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+.num { font-family: var(--font-num); font-size: 12px; color: var(--muted); }
+table { border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+th, td { text-align: left; vertical-align: baseline; padding: 7px 26px 7px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 13px; font-weight: 400; color: var(--muted); white-space: nowrap; }
+th:last-child, td:last-child { padding-right: 0; }
+td.n { text-align: right; padding-left: 10px; padding-right: 16px; }
+th.n { padding-left: 10px; padding-right: 16px; text-align: right; }
+td.date { white-space: nowrap; }
+td a { color: var(--ink); text-decoration-color: var(--rule); text-underline-offset: 3px; }
+td a:hover { color: var(--accent); }
+.quiet, .same { color: var(--muted); }
+.same { font-size: 13px; }
+/* The next class: a thin line down the left edge of its row, and its number and date in ink. */
+tr.next td.n { box-shadow: inset 2px 0 0 var(--accent); }
+tr.next .num { color: var(--ink); }
+/* On a narrow window each class becomes a short block: number and date on one line, then what happens. */
+@media (max-width: 640px) {
+  table, tbody { display: block; }
+  thead { display: none; }
+  tr { display: grid; grid-template-columns: 2.2em 1fr; column-gap: 8px; padding: 9px 0 9px 10px; border-bottom: 1px solid var(--rule); }
+  td, td.n { display: block; padding: 0; border: 0; text-align: left; }
+  td:not(.n) { grid-column: 2; }
+  td[data-label]::before { content: attr(data-label) " "; font-size: 13px; color: var(--muted); }
+  td.same { display: none; }
+  tr.next td.n { box-shadow: none; }
+  tr.next { box-shadow: inset 2px 0 0 var(--accent); }
+}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="View">
+  <a href="./#lectures">Lectures</a>
+  <a href="./#coding">Coding (CS3060)</a>
+  <a href="./#coding-grad">Coding (CS5060)</a>
+  <a href="schedule.html" aria-current="page">Schedule</a>
+</nav>
+</header>
+<main>
+<h1>Schedule</h1>
+<p id="times"><span class="num">8:30</span> quiz · <span class="num">8:45</span> lecture · coding at home</p>
+<table id="table"></table>
+</main>
+
+<script type="module">
+// Nothing about the classes is written here: the table is built from the same files as index.html.
+//   data/schedule.json   the classes: number, date, lecture (optional: reading, readingUrl)
+//   data/coding.json     sessions: class n's coding session is sessions[n] (name, and grad: the CS5060 name where it differs)
+// The one thing written here is the last row, the final presentations in exam week.
+const FINAL = { first: "2027-05-10", last: "2027-05-14", name: "Final presentations" };
+
+// ?preview and ?asof stay in the address when going back to the trees.
+document.querySelectorAll("nav a").forEach(a => {
+  const [path, hash] = a.getAttribute("href").split("#");
+  a.setAttribute("href", path + location.search + (hash ? "#" + hash : ""));
+});
+
+async function load(file) {
+  const r = await fetch(file, { cache: "no-cache" });
+  if (!r.ok) throw new Error(file + ": " + r.status);
+  return r.json();
+}
+let SCHEDULE, CODING;
+try {
+  [SCHEDULE, CODING] = await Promise.all(["data/schedule.json", "data/coding.json"].map(load));
+} catch (e) {
+  document.getElementById("times").textContent = "The course content could not be loaded. Try reloading the page.";
+  throw e;
+}
+const CLASSES = SCHEDULE.classes.slice().sort((a, b) => a.date < b.date ? -1 : 1);
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+function toDate(s) { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
+function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function day(s) { const d = toDate(s); return DAYS[d.getDay()] + " " + MONTHS[d.getMonth()] + " " + d.getDate(); }
+function span(a, b) {
+  const x = toDate(a), y = toDate(b);
+  return MONTHS[x.getMonth()] + " " + x.getDate() + " – " + (x.getMonth() === y.getMonth() ? "" : MONTHS[y.getMonth()] + " ") + y.getDate();
+}
+
+// Today's date in Eastern time, whatever the viewer's own time zone; ?asof=2027-02-03 shows the page as of then.
+function todayEastern() {
+  const m = /^(\d{4}-\d{2}-\d{2})(?:[T ]\d{1,2}:\d{2})?$/.exec(new URLSearchParams(location.search).get("asof") || "");
+  if (m) return m[1];
+  const p = {};
+  new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" })
+    .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+  return p.year + "-" + p.month + "-" + p.day;
+}
+const today = todayEastern();
+const next = CLASSES.find(c => c.date >= today);   // the first class today or later; none once the term is over
+
+// The rows: every class, and every class day of the week inside the term that has no class.
+const classDays = new Set(CLASSES.map(c => toDate(c.date).getDay()));
+const byDate = new Map(CLASSES.map(c => [c.date, c]));
+const rows = [];
+for (let d = toDate(CLASSES[0].date), end = toDate(CLASSES[CLASSES.length - 1].date); d <= end; d.setDate(d.getDate() + 1)) {
+  const c = byDate.get(iso(d));
+  if (c) rows.push(c); else if (classDays.has(d.getDay())) rows.push({ date: iso(d) });
+}
+
+const hasReading = CLASSES.some(c => c.reading || c.readingUrl);
+const heads = [["#", "n"], ["Date"], ["Lecture"], ["Coding (CS3060)"], ["Coding (CS5060)"]].concat(hasReading ? [["Reading"]] : []);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const cell = (text, cls, label) => { const td = el("td", text, cls); if (label) td.dataset.label = label; return td; };
+const num = text => { const td = el("td"); td.append(el("span", text, "num")); return td; };
+
+const thead = el("thead"), tbody = el("tbody"), hr = el("tr");
+heads.forEach(([text, cls]) => { const th = el("th", text, cls); th.scope = "col"; hr.append(th); });
+thead.append(hr);
+rows.forEach(c => {
+  const tr = el("tr"), n = num(c.n ? String(c.n) : ""), date = num(day(c.date));
+  n.className = "n"; date.className = "date";
+  tr.append(n, date);
+  if (!c.n) {
+    const td = cell("No class", "quiet"); td.colSpan = heads.length - 2;
+    tr.append(td);
+  } else {
+    const s = CODING.sessions[c.n] || {};
+    tr.append(cell(c.lecture, null, "Lecture"));
+    if (s.grad) tr.append(cell(s.name, null, "CS3060"), cell(s.grad, null, "CS5060"));
+    else tr.append(cell(s.name, null, "Coding"), cell("same", "same"));
+    if (hasReading) {
+      const td = cell("", null, "Reading"), text = c.reading || (c.readingUrl ? "reading" : "");
+      if (c.readingUrl) { const a = el("a", text); a.href = c.readingUrl; td.append(a); } else td.textContent = text;
+      tr.append(td);
+    }
+    if (c === next) { tr.className = "next"; tr.setAttribute("aria-current", "date"); }
+  }
+  tbody.append(tr);
+});
+{
+  const tr = el("tr"), n = num(""), date = num(span(FINAL.first, FINAL.last)), td = cell(FINAL.name);
+  n.className = "n"; date.className = "date"; td.colSpan = heads.length - 2;
+  tr.append(n, date, td);
+  tbody.append(tr);
+}
+document.getElementById("table").append(thead, tbody);
+</script>
+</body>
+</html>
