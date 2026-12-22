@@ -10,6 +10,12 @@
       "build": [
         "Write an optimizer object. For now it only prints ten lines, one for each robot it will later create."
       ],
+      "run": [
+        "Run the optimizer on its own. Ten lines print."
+      ],
+      "test": [
+        "Add a test to your test harness: the optimizer prints exactly ten lines."
+      ],
       "questions": [
         "Imagine the optimizer is run twice. How many lines print?"
       ]
@@ -20,12 +26,16 @@
         "text": "sends back a number that measures the quality of the robot's behavior. In this session the number is random."
       },
       "build": [
-        "Add a simulator object. It hands back a number: how well a robot did. For now, a random number.",
-        "The optimizer now asks the simulator for a number ten times, and prints each one, one per line."
+        "Write a simulator object. It hands back a number: how well a robot did. For now, a random number."
+      ],
+      "run": [
+        "Run the simulator on its own: ask it for a number twice, and print both."
+      ],
+      "test": [
+        "Add a test: the simulator hands back a number every time it is asked."
       ],
       "questions": [
-        "When you ran your program twice, were the ten numbers the same both times?",
-        "Imagine the simulator always hands back 7. What prints?"
+        "When you asked the simulator for a number twice, were the two numbers the same?"
       ]
     },
     {
@@ -34,8 +44,28 @@
         "text": "its body, brain and environment determine its behavior."
       },
       "build": [
-        "Add a robot object. The optimizer now creates ten robots and hands each to the simulator.",
-        "No object does another's job. Run it. Ten lines print."
+        "Write a robot object. For now it is empty."
+      ],
+      "run": [
+        "Create one robot on its own. Nothing prints."
+      ],
+      "test": [
+        "Add a test: a robot can be created."
+      ],
+      "questions": [
+        "Imagine creating ten robots, and nothing else. What prints?"
+      ]
+    },
+    {
+      "title": "Wire them up",
+      "build": [
+        "The optimizer creates ten robots, hands each to the simulator, and prints the number the simulator hands back, one per line. No object does another's job."
+      ],
+      "run": [
+        "Run the whole program. Ten lines print."
+      ],
+      "test": [
+        "Add a system test: the whole program prints exactly ten numbers. Your three earlier tests still pass."
       ],
       "questions": [
         "Imagine the optimizer creates three robots instead of ten. How many lines print?",

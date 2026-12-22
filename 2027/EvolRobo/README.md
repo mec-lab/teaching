@@ -11,9 +11,9 @@ Live at https://mec-lab.github.io/teaching/2027/EvolRobo/
 | How the page looks or behaves | `index.html` |
 
 A session with no file shows "Instructions for this session are not posted yet."
-A session file holds: `draft`, `picture`, `parts` and `quizIntro`. Each part is one
-`concept` (`term`, `text`), its `build` list and its `questions` list, shown in that order,
-so students meet one concept at a time. Optional `grad`: a whole entry of the same shape,
+A session file holds: `draft`, `picture`, `parts` and `quizIntro`. Each part is one piece of
+the program: a `concept` (`term`, `text`) or a `title`, then the lists `build`, `run`, `test`
+and `questions`, shown in that order. Optional `grad`: a whole entry of the same shape,
 shown in the CS5060 view.
 Items are numbered automatically as session.item (5.9 is session 5, item 9).
 
