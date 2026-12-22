@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evolutionary robotics schedule</title>
-<meta name="claude:search" content="Course map for an evolutionary robotics class in spring 2027. The page opens with a single circle for the course; clicking it unfolds either the segments of the lecture series or the tree of coding sessions, chosen with the links at the top. Clicking an open circle folds everything under it. A menu at the top finds any class by its date. A plain expandable tree diagram, also a syllabus map or schedule tree.">
+<meta name="claude:search" content="Course map for an evolutionary robotics class in spring 2027. The page opens with a single circle for the course; clicking it unfolds either the segments of the lecture series or the tree of coding sessions, chosen with the links at the top. Clicking an open circle folds everything under it. A menu at the top finds any class by its date. Under the links, one line gives the day's timetable for the next class, or for the class chosen in the menu: its date, coding at 8:30, the quiz at 9:00, the lecture at 9:15, then video and reading at home; the coding and lecture names in that line open the class in the tree. A plain expandable tree diagram, also a syllabus map or schedule tree.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap">
 <style>
 /* Layout idea: an empty page holding one tree that grows to the right from a single circle. */
@@ -28,13 +28,19 @@
 html, body { height: 100%; margin: 0; }
 body { background: var(--paper); color: var(--ink); font-family: var(--font-body); }
 #stage { height: 100%; overflow: auto; }
-nav { position: fixed; top: 0; left: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 14px 20px; font-size: 14px; background: var(--paper); }
+header { position: fixed; top: 0; left: 0; padding: 14px 20px; font-size: 14px; background: var(--paper); }
+nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 nav a { color: var(--muted); text-decoration: none; padding-bottom: 2px; border-bottom: 1.5px solid transparent; }
 nav a:hover { color: var(--ink); }
 nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
 nav select { font: inherit; color: var(--muted); background: var(--paper); border: 0; border-bottom: 1.5px solid transparent; border-radius: 0; margin: 0; padding: 0 0 2px; cursor: pointer; }
 nav select:hover { color: var(--ink); }
-nav a:focus-visible, nav select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+nav a:focus-visible, nav select:focus-visible, #day a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* The day strip: one line under the links saying what happens when in one class. */
+#day { margin: 8px 0 0; line-height: 1.5; }
+#day .t { font-family: var(--font-num); font-size: 12px; color: var(--muted); }
+#day a { color: var(--ink); text-decoration-color: var(--rule); text-underline-offset: 3px; }
+#day a:hover { color: var(--accent); }
 svg { display: block; }
 .link { fill: none; stroke: var(--rule); stroke-width: 1.25; }
 .node .dot { stroke: var(--ink); stroke-width: 1.5; fill: var(--paper); }
@@ -57,12 +63,15 @@ svg { display: block; }
 </style>
 </head>
 <body>
+<header>
 <nav aria-label="View">
   <a href="#lectures" id="nav-lectures">Lectures</a>
   <a href="#coding" id="nav-coding">Coding (CS3060)</a>
   <a href="#coding-grad" id="nav-coding-grad">Coding (CS5060)</a>
   <select id="goto-date" aria-label="Find a date"><option value="">Find a date</option></select>
 </nav>
+<p id="day"></p>
+</header>
 <div id="stage"><svg id="svg" role="tree" aria-label="Evolutionary robotics, spring 2027"><g id="links"></g><g id="nodes"></g></svg></div>
 
 <script>
@@ -70,7 +79,7 @@ svg { display: block; }
 // Course data. Edit here.
 // ---------------------------------------------------------------------------
 // One entry per class: number, date, lecture, and the coding session that day
-// (grad: the CS5060 name where it differs). Optional, not shown yet:
+// (grad: the CS5060 name where it differs). Optional, for the day strip:
 // video (URL of the lecture's second part), reading (text), readingUrl (its link).
 const CLASSES = [
   { n: 1,  date: "2027-01-19", lecture: "Course logistics; why robots?", coding: "Tracking your progress on github" },
@@ -181,16 +190,17 @@ const ROOTS = {
   "coding-grad": build(codingSpec(), null, 0, true),
 };
 let root = ROOTS["lectures"];
+let view = "lectures";   // a key of ROOTS
 
 // ---- drawing --------------------------------------------------------------
 const NS = "http://www.w3.org/2000/svg";
 const svg = document.getElementById("svg"), gLinks = document.getElementById("links"), gNodes = document.getElementById("nodes");
-const stage = document.getElementById("stage"), nav = document.querySelector("nav");
+const stage = document.getElementById("stage"), header = document.querySelector("header");
 const ROW = 46, GAP = 64, PAD = 40, TOP = 76, TEXT = 16;
 const shown = new Map();   // id -> { node, g, link, x, y, a, fx, fy, fa, tx, ty, ta, dying, w }
 function s(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
-// The tree starts below the nav, however many lines the nav wraps to.
-function topPad() { return Math.max(TOP, nav.offsetHeight + 26); }
+// The tree starts below the header, however many lines the header wraps to.
+function topPad() { return Math.max(TOP, header.offsetHeight + 26); }
 function radius(node) { return node.children.length ? (node.depth === 0 ? 10 : 7) : 3.5; }
 
 function make(node) {
@@ -317,12 +327,42 @@ const byDate = CLASSES.slice().sort((a, b) => a.date < b.date ? -1 : 1);
 const gotoDate = document.getElementById("goto-date");
 byDate.forEach(c => gotoDate.add(new Option(day(c.date) + " · class " + c.n, c.n)));
 gotoDate.addEventListener("change", () => {
-  if (gotoDate.value) reveal(Number(gotoDate.value), true);
+  if (gotoDate.value) { dayCls = Number(gotoDate.value); dayAuto = false; renderDay(); reveal(dayCls, true); }
   gotoDate.value = "";
 });
 
+// ---- day strip ------------------------------------------------------------
+// The first class today or later; once the term is over, the last class.
+function nextClass() {
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return (byDate.find(c => toDate(c.date) >= today) || byDate[byDate.length - 1]).n;
+}
+const dayStrip = document.getElementById("day");
+let dayCls = nextClass(), dayAuto = true;   // the class in the strip; auto: nobody has chosen one yet
+// Show a class in another view (or this one), revealed and marked.
+function go(to, cls) {
+  if (view === to) reveal(cls, true); else { found = cls; location.hash = to; }
+}
+function renderDay() {
+  const c = byN.get(dayCls), grad = view === "coding-grad", codingView = grad ? view : "coding";
+  const t = text => { const e = document.createElement("span"); e.className = "t"; e.textContent = text; return e; };
+  const a = (text, href, to) => {
+    const e = document.createElement("a"); e.textContent = text; e.href = href;
+    if (to) e.addEventListener("click", ev => { ev.preventDefault(); go(to, c.n); });
+    return e;
+  };
+  dayStrip.replaceChildren(
+    dayAuto ? "Next class: " : "", t(day(c.date)), t(" · "),
+    t("8:30"), " ", a("Coding: " + (grad && c.grad ? c.grad : c.coding), "#" + codingView, codingView), t(" · "),
+    t("9:00"), " Quiz", t(" · "),
+    t("9:15"), " ", a("Lecture: " + c.lecture, "#lectures", "lectures"), t(" · "),
+    "then at home: ", c.video ? a("video", c.video) : "video", " and ",
+    c.readingUrl ? a(c.reading || "reading", c.readingUrl) : c.reading || "reading");
+}
+
 function route() {
-  const h = location.hash.slice(1), view = ROOTS[h] ? h : "lectures";
+  const h = location.hash.slice(1);
+  view = ROOTS[h] ? h : "lectures";
   cancelAnimationFrame(update.frame);
   shown.clear(); gNodes.replaceChildren(); gLinks.replaceChildren();
   root = ROOTS[view];
@@ -330,6 +370,7 @@ function route() {
     const a = document.getElementById("nav-" + v);
     if (v === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
+  renderDay();   // before the tree is placed: the strip's height sets where the tree starts
   if (found === null) update(false); else reveal(found, false);   // keep the found class found in the new view
 }
 addEventListener("hashchange", route);
