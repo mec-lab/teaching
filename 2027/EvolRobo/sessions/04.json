@@ -1,0 +1,56 @@
+{
+  "draft": true,
+  "picture": "This session you add a test harness to your counter class from session 3. Then you have Copilot quiz you, to see whether your harness works.",
+  "parts": [
+    {
+      "title": "Add a test harness",
+      "build": [
+        "Open your repo in GitHub Codespaces. Add a second Python program: your test harness. It uses your counter class from session 3, and checks that the class does what it should.",
+        "The harness makes three checks, in this order. A new counter object's count is 0. After you add one once, the count is 1. After you add one three times, the count is 3. Each check creates its own counter object.",
+        "Each check prints one line: pass if the count is what it should be, fail if it is not. A check that fails does not stop the checks after it."
+      ],
+      "run": [
+        "Run the harness. Three lines say pass. Commit and push."
+      ],
+      "questions": [
+        "When you ran the harness, how many lines said fail?",
+        "Imagine you add a fourth check to the harness. How many lines say pass or fail when you run it?",
+        "Imagine the first check is changed so it expects a new counter object's count to be 5. You do not change the counter class. What does that check print?"
+      ]
+    },
+    {
+      "title": "Break the class",
+      "build": [
+        "Break your counter class on purpose: change the method so it adds two to the count instead of one. Change nothing else. Do not commit."
+      ],
+      "run": [
+        "Run the harness. Watch which checks fail, and whether Python reports an error.",
+        "Reset, as you did in session 2: `git restore .` Run the harness again. Three lines say pass."
+      ],
+      "questions": [
+        "When you ran the harness with the method adding two, how many lines said fail?",
+        "When you ran the harness with the method adding two, what did the first check print?",
+        "When you ran the harness with the method adding two, did Python report an error?"
+      ]
+    },
+    {
+      "title": "Have Copilot quiz you",
+      "build": [
+        "Give Copilot your counter class and your harness, and ask it to quiz you on whether the harness works. Tell it how, in your own words: one question at a time, every question is a way to break the counter class, and it waits for your answer.",
+        "For each question: predict which checks fail, break the class by hand, run the harness, and tell Copilot what printed. Then reset, before the next question. Keep going until you are confident of the concepts and of your code.",
+        "Ask Copilot for a way to break the class that your harness does not notice. Try it."
+      ],
+      "run": [
+        "Do not commit your quiz changes. Reset: `git restore .` Run the harness. Three lines say pass.",
+        "Tag your last commit `session-4`, and push the tag."
+      ],
+      "questions": [
+        "Imagine Copilot's break is that every count starts at one instead of zero. How many of your three checks fail?",
+        "Imagine Copilot's break is that the method no longer changes the count. Which of your three checks still passes?",
+        "Imagine Copilot's break is that a count never goes above 3. How many of your three checks fail?",
+        "When you tried a break that your harness does not notice, how many lines said fail?"
+      ]
+    }
+  ],
+  "quizIntro": "The quiz at the start of the next class asks questions like these."
+}
