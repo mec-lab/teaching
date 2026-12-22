@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evolutionary robotics schedule</title>
-<meta name="claude:search" content="Course map for an evolutionary robotics class in spring 2027. The page opens with a single circle for the course; clicking it unfolds either the segments of the lecture series or the tree of coding sessions, chosen with the links at the top. Clicking an open circle folds everything under it. A plain expandable tree diagram, also a syllabus map or schedule tree.">
+<meta name="claude:search" content="Course map for an evolutionary robotics class in spring 2027. The page opens with a single circle for the course; clicking it unfolds either the segments of the lecture series or the tree of coding sessions, chosen with the links at the top. Clicking an open circle folds everything under it. A menu at the top finds any class by its date, and a link finds the next class. A plain expandable tree diagram, also a syllabus map or schedule tree.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap">
 <style>
 /* Layout idea: an empty page holding one tree that grows to the right from a single circle. */
@@ -32,7 +32,9 @@ nav { position: fixed; top: 0; left: 0; display: flex; flex-wrap: wrap; gap: 4px
 nav a { color: var(--muted); text-decoration: none; padding-bottom: 2px; border-bottom: 1.5px solid transparent; }
 nav a:hover { color: var(--ink); }
 nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+nav select, nav button { font: inherit; color: var(--muted); background: var(--paper); border: 0; border-bottom: 1.5px solid transparent; border-radius: 0; margin: 0; padding: 0 0 2px; cursor: pointer; }
+nav select:hover, nav button:hover { color: var(--ink); }
+nav a:focus-visible, nav select:focus-visible, nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 svg { display: block; }
 .link { fill: none; stroke: var(--rule); stroke-width: 1.25; }
 .node .dot { stroke: var(--ink); stroke-width: 1.5; fill: var(--paper); }
@@ -46,6 +48,10 @@ svg { display: block; }
 .node.branch:hover .name { fill: var(--accent); }
 .node.branch:hover .dot { stroke: var(--accent); }
 .node.branch.closed:hover .dot { fill: var(--accent); }
+.node.found .name { fill: var(--accent); text-decoration: underline; }
+.node.found .when { fill: var(--accent); }
+.node.branch.found .dot { stroke: var(--accent); }
+.node.branch.closed.found .dot, .node.leaf.found .dot { fill: var(--accent); }
 .node:focus { outline: none; }
 .node:focus-visible .hit { stroke: var(--accent); stroke-width: 2; }
 </style>
@@ -55,6 +61,8 @@ svg { display: block; }
   <a href="#lectures" id="nav-lectures">Lectures</a>
   <a href="#coding" id="nav-coding">Coding (CS3060)</a>
   <a href="#coding-grad" id="nav-coding-grad">Coding (CS5060)</a>
+  <select id="goto-date" aria-label="Find a date"><option value="">Find a date</option></select>
+  <button type="button" id="goto-next">Next class</button>
 </nav>
 <div id="stage"><svg id="svg" role="tree" aria-label="Evolutionary robotics, spring 2027"><g id="links"></g><g id="nodes"></g></svg></div>
 
@@ -143,12 +151,13 @@ function build(spec, parent, depth, grad) {
   const node = { id: "n" + nextId++, parent, depth, open: false, children: [] };
   if (typeof spec === "number") {
     const c = byN.get(spec);
-    node.name = c.lecture; node.when = c.n + " · " + day(c.date); node.first = node.last = c.date;
+    node.cls = c.n; node.name = c.lecture; node.when = c.n + " · " + day(c.date); node.first = node.last = c.date;
     return node;
   }
   node.children = spec.children.map(s => build(s, node, depth + 1, grad));
   if (spec.cls) {
     const c = byN.get(spec.cls);
+    node.cls = c.n;
     node.name = grad && c.grad ? c.grad : c.coding;
     node.when = c.n + " · " + day(c.date);
   } else {
@@ -176,10 +185,12 @@ let root = ROOTS["lectures"];
 // ---- drawing --------------------------------------------------------------
 const NS = "http://www.w3.org/2000/svg";
 const svg = document.getElementById("svg"), gLinks = document.getElementById("links"), gNodes = document.getElementById("nodes");
-const stage = document.getElementById("stage");
+const stage = document.getElementById("stage"), nav = document.querySelector("nav");
 const ROW = 46, GAP = 64, PAD = 40, TOP = 76, TEXT = 16;
 const shown = new Map();   // id -> { node, g, link, x, y, a, fx, fy, fa, tx, ty, ta, dying, w }
 function s(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+// The tree starts below the nav, however many lines the nav wraps to.
+function topPad() { return Math.max(TOP, nav.offsetHeight + 26); }
 function radius(node) { return node.children.length ? (node.depth === 0 ? 10 : 7) : 3.5; }
 
 function make(node) {
@@ -214,6 +225,7 @@ function update(animate) {
   const vis = [];
   (function walk(n) { vis.push(n); if (n.open) n.children.forEach(walk); })(root);
   const visIds = new Set(vis.map(n => n.id));
+  if (found !== null && !vis.some(n => n.cls === found)) found = null;   // the found class was folded away
   vis.forEach(n => {
     if (!shown.has(n.id)) {
       const p = n.parent && shown.get(n.parent.id);
@@ -242,9 +254,9 @@ function update(animate) {
 
   // 4. centre the tree in the window when it fits
   const W = stage.clientWidth, H = stage.clientHeight;
-  const ox = Math.max(PAD, (W - contentW) / 2), oy = Math.max(TOP, (H - contentH) / 2);
+  const ox = Math.max(PAD, (W - contentW) / 2), oy = Math.max(topPad(), (H - contentH) / 2);
   svg.setAttribute("width", Math.max(W, contentW + 2 * PAD));
-  svg.setAttribute("height", Math.max(H, contentH + TOP + PAD));
+  svg.setAttribute("height", Math.max(H, contentH + topPad() + PAD));
 
   // 5. targets
   shown.forEach((v, id) => {
@@ -257,6 +269,7 @@ function update(animate) {
     }
     const n = v.node;
     v.g.classList.toggle("closed", n.children.length > 0 && !n.open);
+    v.g.classList.toggle("found", found !== null && n.cls === found);
     if (n.children.length) v.g.setAttribute("aria-expanded", String(n.open));
   });
 
@@ -282,6 +295,38 @@ function update(animate) {
   })(t0);
 }
 
+// ---- find by date ---------------------------------------------------------
+let found = null;   // class number of the node marked as found, if any
+function findNode(n, cls) {
+  if (n.cls === cls) return n;
+  for (const c of n.children) { const f = findNode(c, cls); if (f) return f; }
+  return null;
+}
+// Open the path to a class in the current view, mark it, and bring it into view.
+function reveal(cls, animate) {
+  const node = findNode(root, cls);
+  for (let p = node.parent; p; p = p.parent) p.open = true;
+  found = cls;
+  update(animate);
+  const v = shown.get(node.id), W = stage.clientWidth, H = stage.clientHeight;
+  const l = v.tx - PAD, r = v.tx + v.w + PAD, t = v.ty - topPad(), b = v.ty + PAD;
+  if (l < stage.scrollLeft || r > stage.scrollLeft + W) stage.scrollLeft = Math.min(l, (l + r - W) / 2);
+  if (t < stage.scrollTop || b > stage.scrollTop + H) stage.scrollTop = Math.min(t, (t + b - H) / 2);
+}
+const byDate = CLASSES.slice().sort((a, b) => a.date < b.date ? -1 : 1);
+const gotoDate = document.getElementById("goto-date");
+byDate.forEach(c => gotoDate.add(new Option(day(c.date) + " · class " + c.n, c.n)));
+gotoDate.addEventListener("change", () => {
+  if (gotoDate.value) reveal(Number(gotoDate.value), true);
+  gotoDate.value = "";
+});
+// The first class today or later; once the term is over, the last class.
+function nextClass() {
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return (byDate.find(c => toDate(c.date) >= today) || byDate[byDate.length - 1]).n;
+}
+document.getElementById("goto-next").addEventListener("click", () => reveal(nextClass(), true));
+
 function route() {
   const h = location.hash.slice(1), view = ROOTS[h] ? h : "lectures";
   cancelAnimationFrame(update.frame);
@@ -291,7 +336,7 @@ function route() {
     const a = document.getElementById("nav-" + v);
     if (v === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
-  update(false);
+  if (found === null) update(false); else reveal(found, false);   // keep the found class found in the new view
 }
 addEventListener("hashchange", route);
 route();
