@@ -8,7 +8,7 @@
         "text": "create a random robot that usually does terrible at the task."
       },
       "build": [
-        "Give each robot one random number near zero when it is created. For now, this number stands in for the robot's body and brain.",
+        "Change the robot class: each robot gets one random number near zero when it is created. For now, this number stands in for the robot's body and brain.",
         "Change the simulator class: it hands back the robot's number as its score, instead of a random number."
       ],
       "run": [
