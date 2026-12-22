@@ -25,7 +25,7 @@
       "title": "Have Copilot quiz you",
       "build": [
         "Give Copilot your program and ask it to quiz you about it. Tell it how, in your own words: one question at a time, it waits for your answer, and every question is one you can only answer by changing your code and running it.",
-        "For each question: predict the answer, change your code by hand, run it, and tell Copilot what printed. Do this for at least three questions.",
+        "For each question: predict the answer, change your code by hand, run it, and tell Copilot what printed. Keep going until you are confident of the concepts and of your code.",
         "If Copilot asks a question you can answer without touching your code, tell it to ask another."
       ],
       "run": [
