@@ -1,0 +1,58 @@
+{
+  "draft": true,
+  "picture": "A robot has a body and a brain. This session each is a single number inside the robot class, and a change to either one changes the robot's behavior.",
+  "parts": [
+    {
+      "concept": {
+        "term": "Body",
+        "text": "a single number inside the robot class."
+      },
+      "build": [
+        "The robot's first number, which stood in for its body and brain, becomes its body number. Nothing else changes."
+      ],
+      "run": [
+        "Without using the optimizer, create one robot, set its body number to 2, and hand it to the simulator. Print the fitness the simulator hands back: 2000. Commit and push."
+      ],
+      "questions": [
+        "Imagine a robot whose body number is 0. How does its behavior change from time step to time step?",
+        "Ask your favorite AI to quiz you about your code. When you're done, reset: `git restore .`"
+      ]
+    },
+    {
+      "concept": {
+        "term": "Brain",
+        "text": "a second single number inside the robot class."
+      },
+      "build": [
+        "Each robot gets a brain number as well. Like the body number, it is random and near zero when the robot is created.",
+        "At each time step, the robot's behavior changes by its body number plus its brain number."
+      ],
+      "run": [
+        "Without using the optimizer, create one robot, set its body number to 2 and its brain number to 3, and hand it to the simulator. Print the fitness: 5000.",
+        "Change the body number to 1, and hand the robot to the simulator again: 4000. Put the body number back to 2, change the brain number to 4, and do it again: 6000. A change to either one changes the behavior. Commit and push."
+      ],
+      "questions": [
+        "Imagine a robot whose body number is 1 and whose brain number is -1. What is its fitness?",
+        "Imagine two robots with the same body number but different brain numbers. Are their fitnesses the same?",
+        "Ask your favorite AI to quiz you about your code, and have it force you to change your code to learn each answer. When you're done, reset: `git restore .`"
+      ]
+    },
+    {
+      "title": "Wire them up",
+      "build": [
+        "When the optimizer creates a child, the child gets both of its parent's numbers.",
+        "`improve` changes either the robot's body number or its brain number, chosen at random each time. It changes that number the way it changed the first number before."
+      ],
+      "run": [
+        "Run the whole program. Each time round the loop, print the parent's two numbers and the child's two numbers, as well as the two fitnesses. Each child differs from its parent in exactly one of its two numbers. Commit and push. Tag your last commit `session-10`, and push the tag."
+      ],
+      "questions": [
+        "When you ran the whole program, in how many of its two numbers did each child differ from its parent?",
+        "Imagine `improve` only ever changes the brain number. Can a child's fitness still differ from its parent's?",
+        "Imagine a child gets its parent's body number, but keeps the random brain number it was created with. `improve` is never called. Is the child's fitness identical to its parent's?",
+        "Ask your favorite AI to make you think about how to uncouple the body from the brain, then couple them again. When you're done, reset: `git restore .`"
+      ]
+    }
+  ],
+  "quizIntro": "The quiz at the start of the next class asks questions like these."
+}

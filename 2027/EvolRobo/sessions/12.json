@@ -1,0 +1,65 @@
+{
+  "draft": true,
+  "picture": "This session the robot's one behavior number becomes several phenotypes: variables inside the robot such as `distanceTravelled` and `timeInTheAir`. Each is computed differently from the robot's genes, while the robot is in the simulator.",
+  "parts": [
+    {
+      "title": "distanceTravelled",
+      "build": [
+        "The robot's behavior number becomes a variable inside the robot called `distanceTravelled`. It is computed as the behavior was: it starts at zero each time the robot is handed to the simulator, and at each time step it changes by the sum of all ten genes.",
+        "The simulator hands back the robot's `distanceTravelled` after the last time step as its fitness."
+      ],
+      "run": [
+        "Without using the optimizer, create one robot, set each of its ten genes to 1, and hand it to the simulator. Print `distanceTravelled` every 100 time steps. It grows from 1000 to 10000. Commit and push."
+      ],
+      "questions": [
+        "Imagine the simulator runs 500 time steps instead of 1000, and every gene is 1. What is `distanceTravelled` after the last time step?",
+        "Ask your favorite AI to quiz you about your code. When you're done, reset: `git restore .`"
+      ]
+    },
+    {
+      "title": "timeInTheAir",
+      "build": [
+        "Add a second variable inside the robot called `timeInTheAir`. It is computed differently: it starts at zero each time the robot is handed to the simulator, and at each time step it changes by the sum of the four body genes only."
+      ],
+      "run": [
+        "Without using the optimizer, hand a robot whose ten genes are all 1 to the simulator. Print both variables every 100 time steps. After the last time step `distanceTravelled` is 10000 and `timeInTheAir` is 4000.",
+        "Set every brain gene to 2, and do it again. `distanceTravelled` is now 16000. `timeInTheAir` is still 4000. Commit and push."
+      ],
+      "questions": [
+        "Imagine one brain gene of a robot is changed. Which of the two variables come out different?",
+        "Imagine one body gene of a robot is changed. Which of the two variables come out different?",
+        "Ask your favorite AI to quiz you about your code, and have it force you to change your code to learn each answer. When you're done, reset: `git restore .`"
+      ]
+    },
+    {
+      "title": "A phenotype of your own",
+      "build": [
+        "Add a third variable inside the robot, with a name of your own, for something else a robot might do. Like the other two, it starts at zero each time the robot is handed to the simulator, and is computed at each time step from the robot's genes. Compute it differently from the other two."
+      ],
+      "run": [
+        "Without using the optimizer, hand a robot to the simulator. Print all three variables every 100 time steps. Each changes as the time steps pass. Commit and push."
+      ],
+      "questions": [
+        "Imagine your third variable were computed once, after the robot has left the simulator. Could you still print how it changes from time step to time step?",
+        "Imagine the same robot is handed to the simulator twice, with its genes unchanged. Is your third variable the same after the second time as after the first?",
+        "Ask your favorite AI to quiz you about your code, and have it make you predict before you run anything. When you're done, reset: `git restore .`"
+      ]
+    },
+    {
+      "title": "Run the whole program",
+      "build": [
+        "Each time round the loop, the optimizer prints the parent's three phenotypes and the child's three phenotypes, as well as the two fitnesses."
+      ],
+      "run": [
+        "Run the whole program. On every line, each robot's fitness is the same number as its `distanceTravelled`. Commit and push. Tag your last commit `session-12`, and push the tag."
+      ],
+      "questions": [
+        "When you ran the whole program, which of a robot's three phenotypes was the same number as its fitness?",
+        "Imagine `improve` changes a brain gene of a child. Which of `distanceTravelled` and `timeInTheAir` differ between the child and its parent?",
+        "Imagine `improve` changes a body gene of a child. Which of `distanceTravelled` and `timeInTheAir` differ between the child and its parent?",
+        "Ask your favorite AI to make you think about how to uncouple the robot from the simulator, then couple them again. When you're done, reset: `git restore .`"
+      ]
+    }
+  ],
+  "quizIntro": "The quiz at the start of the next class asks questions like these."
+}

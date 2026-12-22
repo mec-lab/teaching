@@ -1,0 +1,62 @@
+{
+  "draft": true,
+  "picture": "Each robot is now a parent, and has a child. The child's fitness is similar to, but not identical to, its parent's.",
+  "parts": [
+    {
+      "concept": {
+        "term": "Parent",
+        "text": "a robot that a child is created from."
+      },
+      "build": [
+        "Each of the optimizer's ten robots is now called a parent. Take `improve` out of the loop. For now, the loop only gets the parent's score from the simulator and prints it."
+      ],
+      "run": [
+        "Run the whole program. Each parent's score prints several times, the same every time. Commit and push."
+      ],
+      "questions": [
+        "When you ran the program with `improve` taken out of the loop, did any parent's score change from one time round the loop to the next?",
+        "Ask your favorite AI to quiz you about your code. When you're done, reset: `git restore .`"
+      ]
+    },
+    {
+      "concept": {
+        "term": "Child",
+        "text": "a new robot, created from its parent. It starts with its parent's first number, which `improve` then changes."
+      },
+      "build": [
+        "Each time round the loop, the optimizer creates a child for the parent: a new robot, whose first number is set to its parent's.",
+        "The optimizer calls `improve` on the child. It no longer calls `improve` on any parent.",
+        "The child lasts for one time round the loop. Next time round, the same parent gets a new child."
+      ],
+      "run": [
+        "Run the whole program. Each time round the loop, print the parent's first number and the child's. No parent's number ever changes. Each child's number is near its parent's, but not the same. Commit and push."
+      ],
+      "questions": [
+        "Imagine `improve` is never called on the child. How does the child's first number compare with its parent's?",
+        "Imagine the loop runs four times for one parent. How many children does that parent have in all?",
+        "When you ran the whole program, did any parent's first number change after `improve` was called on its child?",
+        "Ask your favorite AI to quiz you about your code, and have it make you predict before you run anything. When you're done, reset: `git restore .`"
+      ]
+    },
+    {
+      "concept": {
+        "term": "Fitness",
+        "text": "the number the simulator hands back for a robot: what you have called its score. A child's fitness is similar to, but not identical to, its parent's."
+      },
+      "build": [
+        "From now on, call the number the simulator hands back the robot's fitness, not its score.",
+        "Each time round the loop, the optimizer hands the child to the simulator as well as the parent. It prints the parent's fitness and the child's fitness on one line."
+      ],
+      "run": [
+        "Run the whole program. On every line the two fitnesses are similar, but not identical. Most children have a higher fitness than their parent; some have a lower one. No parent's fitness ever changes. Commit and push. Tag your last commit `session-8`, and push the tag."
+      ],
+      "questions": [
+        "Imagine a parent's first number is 1, and its child's is 1.5. What are their two fitnesses?",
+        "Imagine `improve` could only increase a robot's number. Could a child's fitness be lower than its parent's?",
+        "Imagine the loop runs 1000 times for each parent instead of several. Is a parent's fitness at the end higher than at the start, lower, or the same?",
+        "Ask your favorite AI to make you think about how to uncouple the optimizer from the robot, then couple them again. When you're done, reset: `git restore .`"
+      ]
+    }
+  ],
+  "quizIntro": "The quiz at the start of the next class asks questions like these."
+}

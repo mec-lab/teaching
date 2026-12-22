@@ -1,0 +1,76 @@
+{
+  "draft": true,
+  "picture": "A parent reproduces in three steps: copy, modify, evaluate the offspring. Offspring is another word for a parent's child or children. This session each parent has three children at a time rather than one.",
+  "parts": [
+    {
+      "concept": {
+        "term": "Copy",
+        "text": "the offspring starts as a copy of its parent."
+      },
+      "build": [
+        "Your optimizer already copies. Find where a child's genes are set to its parent's. Right after that, print the parent's genotype and the child's genotype."
+      ],
+      "run": [
+        "Run the whole program. Each time, the two genotypes are identical, gene for gene. Commit and push."
+      ],
+      "questions": [
+        "When you printed the two genotypes right after the copy, how many of the ten genes differed?",
+        "Imagine the copy is skipped: the child's genes are set at random, as a new parent's are. Is the child's fitness still similar to its parent's?",
+        "Ask your favorite AI to quiz you about your code. When you're done, reset: `git restore .`"
+      ]
+    },
+    {
+      "concept": {
+        "term": "Modify",
+        "text": "the copy is changed a bit. This is what `improve` does."
+      },
+      "build": [
+        "Right after `improve` is called on the child, print the parent's genotype and the child's genotype again."
+      ],
+      "run": [
+        "Run the whole program. After `improve`, the child's genotype differs from its parent's in exactly one gene. The parent's genotype is exactly as it was before. If the parent's changed too, your copy is not a real copy: fix it. Commit and push."
+      ],
+      "questions": [
+        "When you printed the two genotypes after `improve`, had any of the parent's genes changed?",
+        "Imagine the modify step is skipped. How does the child's fitness compare with its parent's?",
+        "Ask your favorite AI to quiz you about your code, and have it force you to change your code to learn each answer. When you're done, reset: `git restore .`"
+      ]
+    },
+    {
+      "concept": {
+        "term": "Evaluate",
+        "text": "the offspring is handed to the simulator, and its fitness comes back."
+      },
+      "build": [
+        "Your optimizer already evaluates. Find where the child is handed to the simulator. Make sure the three steps happen in this order for every child: copy, modify, evaluate.",
+        "Take out the printing of genotypes."
+      ],
+      "run": [
+        "Run the whole program. Lines print as they did at the end of session 14. Commit and push."
+      ],
+      "questions": [
+        "Imagine a child is evaluated before it is modified, and not again. How does its fitness compare with its parent's?",
+        "Imagine a child is never evaluated. Can the optimizer tell whether it is more fit than its parent?",
+        "Ask your favorite AI to quiz you about your code, and have it make you predict before you run anything. When you're done, reset: `git restore .`"
+      ]
+    },
+    {
+      "title": "Three children",
+      "build": [
+        "Each time round the loop, each parent now has three children rather than one. The optimizer copies the parent, modifies the copy and evaluates it, three times over.",
+        "Now four robots are compared: the parent and its three children. The optimizer keeps the most fit of the four, and deletes the other three. The one it keeps is the parent next time round the loop. If more than one is the most fit, it chooses among them at random.",
+        "Each time round the loop, print the parent's fitness, the three children's fitnesses, and which of the four was kept."
+      ],
+      "run": [
+        "Run the whole program. On every line the three children's fitnesses differ from one another, and the robot that is kept has the highest of the four fitnesses. Commit and push. Tag your last commit `session-15`, and push the tag."
+      ],
+      "questions": [
+        "Each time round the loop, how many robots does the optimizer delete for each parent?",
+        "Imagine all three children are less fit than their parent. Which robot is the parent next time round the loop?",
+        "Imagine the three children are copied but never modified. How do the four fitnesses compare?",
+        "Ask your favorite AI to make you think about how to uncouple copy, modify and evaluate from one another, then couple them again. When you're done, reset: `git restore .`"
+      ]
+    }
+  ],
+  "quizIntro": "The quiz at the start of the next class asks questions like these."
+}
