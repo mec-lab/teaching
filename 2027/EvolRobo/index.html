@@ -498,9 +498,16 @@ function closeGuide() {
 document.getElementById("guide-close").addEventListener("click", closeGuide);
 addEventListener("keydown", e => { if (e.key === "Escape") closeGuide(); });
 // Find out which of the sessions whose class has ended have instructions posted.
-function probe() { CLASSES.forEach(c => { if (unlocked(c.n) && !guides.has(c.n)) loadGuide(c.n).then(applyLocks); }); }
+// A session found not posted is asked about again, so instructions posted while the page is open show up without a reload.
+function probe() {
+  CLASSES.forEach(c => {
+    if (!unlocked(c.n) || guides.get(c.n) || c.n === guideCls) return;
+    guides.delete(c.n);
+    loadGuide(c.n).then(applyLocks);
+  });
+}
 probe();
-if (!ASOF) setInterval(() => { probe(); applyLocks(); }, 30000);   // a node unlocks while the page is open
+setInterval(() => { probe(); applyLocks(); }, 60000);   // a node unlocks while the page is open
 
 function route() {
   const h = location.hash.slice(1);
