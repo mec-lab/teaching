@@ -41,11 +41,11 @@
         "If Copilot asks a question you can answer without touching your code, tell it to ask another."
       ],
       "run": [
-        "Commit and push your changed program. Then revert to the previous commit, as you did in session 2, and run the program. The same three numbers print as before the quiz."
+        "Do not commit your quiz changes. Reset, as you did in session 2: `git restore .` Run the program. The same three numbers print as before the quiz."
       ],
       "questions": [
         "Imagine Copilot asks what prints if the method adds two to the count instead of one. What three numbers print?",
-        "When you ran the program after reverting, what three numbers printed?"
+        "When you ran the program after the reset, what three numbers printed?"
       ]
     }
   ],

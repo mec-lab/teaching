@@ -1,6 +1,6 @@
 {
   "draft": true,
-  "picture": "This session you write a program that works, break it, and then get the working program back. Work you have pushed is safe to build on.",
+  "picture": "This session you write a program that works, break it, and then get the working program back. Work you have committed is safe to build on.",
   "parts": [
     {
       "title": "Write a for loop",
@@ -13,6 +13,21 @@
       "questions": [
         "Imagine the loop starts at 0 instead of 1. How many lines print?",
         "Imagine you commit the program but do not push. Is the program on GitHub?"
+      ]
+    },
+    {
+      "title": "Reset a change you have not committed",
+      "build": [
+        "Change the loop so it prints the numbers 1 to 3. Do not commit."
+      ],
+      "run": [
+        "Run the program. Three lines print.",
+        "Reset: in the Codespaces terminal, type `git restore .` This throws away every change since your last commit. Run the program again. Ten lines print."
+      ],
+      "questions": [
+        "When you ran the program after the reset, how many lines printed?",
+        "Imagine you change the loop, commit, and then reset. Does the reset undo your change?",
+        "When you reset, did a new commit appear in the list of commits on GitHub?"
       ]
     },
     {
