@@ -27,10 +27,10 @@
         "Write a simulator class. It hands back a number: how well a robot did. For now, a random number."
       ],
       "run": [
-        "Without using the optimizer, get two numbers from the simulator. Print them. Commit and push."
+        "Without using the optimizer, have the simulator hand back its random number. Do this twice, and print each number. Commit and push."
       ],
       "questions": [
-        "When you got two numbers from the simulator, were they the same?",
+        "When the simulator handed back its number twice, were the two numbers the same?",
         "Ask your favorite AI to quiz you about your code, and have it force you to change your code to learn each answer. When you're done, reset: `git restore .`"
       ]
     },
