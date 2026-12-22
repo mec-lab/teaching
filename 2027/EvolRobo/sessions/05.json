@@ -20,7 +20,7 @@
     "The optimizer creates ten robots and hands each to the simulator.",
     "The simulator hands back a number: how well that robot did. For now, a random number.",
     "The optimizer prints each number, one per line. No object does another's job.",
-    "Run it. When ten lines print, upload a screenshot to Brightspace before the next class."
+    "Run it. Ten lines print."
   ],
   "watch": [
     "Run it twice. Compare the two sets of numbers.",
