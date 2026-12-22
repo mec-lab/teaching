@@ -1,0 +1,53 @@
+{
+  "draft": true,
+  "picture": "Copilot can teach you, if you teach it how. This session you have it teach you Python classes and objects, and then quiz you on them.",
+  "parts": [
+    {
+      "title": "Start a new repo",
+      "build": [
+        "Create a new repo on GitHub for this session, and open it in GitHub Codespaces. Add one empty Python file."
+      ],
+      "run": [
+        "Commit and push. Look at the new repo on GitHub: your Python file is there."
+      ],
+      "questions": [
+        "When you looked at your new repo on GitHub, were your text file and your for loop in it?",
+        "Imagine you delete this new repo. What happens to the for loop in your earlier repo?"
+      ]
+    },
+    {
+      "title": "Have Copilot teach you",
+      "build": [
+        "Ask Copilot to teach you Python classes and objects. Tell it how, in your own words: one small step at a time, a few lines of code at each step, and it waits until you tell it what printed.",
+        "Type each step into your Python file yourself, and run it. If Copilot drifts into long explanations, tell it to get back to your code.",
+        "Have the lesson end at a counter class, written by you. Each counter object holds a count that starts at zero. The class has one method, which adds one to the count.",
+        "Below the class, make two counter objects. Add one to the first three times, and to the second once. Print the first count, then the second."
+      ],
+      "run": [
+        "Run the program. 3 prints, then 1.",
+        "Change your code by hand: make a third counter object, and print its count without adding to it. Predict what prints, then run the program. A third number prints after the 3 and the 1. Commit and push."
+      ],
+      "questions": [
+        "When you printed the count of the counter object you never added to, what did you see?",
+        "Imagine you make two counter objects, and add one to the first five times. What is the second's count?",
+        "Imagine your program holds the counter class, but never makes a counter object. What prints when you run it?"
+      ]
+    },
+    {
+      "title": "Have Copilot quiz you",
+      "build": [
+        "Give Copilot your program and ask it to quiz you about it. Tell it how, in your own words: one question at a time, it waits for your answer, and every question is one you can only answer by changing your code and running it.",
+        "For each question: predict the answer, change your code by hand, run it, and tell Copilot what printed. Do this for at least three questions.",
+        "If Copilot asks a question you can answer without touching your code, tell it to ask another."
+      ],
+      "run": [
+        "Commit and push your changed program. Then revert to the previous commit, as you did in session 2, and run the program. The same three numbers print as before the quiz."
+      ],
+      "questions": [
+        "Imagine Copilot asks what prints if the method adds two to the count instead of one. What three numbers print?",
+        "When you ran the program after reverting, what three numbers printed?"
+      ]
+    }
+  ],
+  "quizIntro": "The quiz at the start of the next class asks questions like these."
+}

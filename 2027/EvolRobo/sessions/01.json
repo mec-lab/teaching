@@ -1,0 +1,67 @@
+{
+  "draft": true,
+  "picture": "This session you create and destroy a repo on GitHub. Then you save a sentence there, change it, and go back to the sentence you had before.",
+  "parts": [
+    {
+      "title": "Create and destroy a repo",
+      "build": [
+        "Create a repo on GitHub. A repo holds the files of one project, and every saved version of them.",
+        "Delete the repo."
+      ],
+      "run": [
+        "Look at your list of repos on GitHub. The repo is gone.",
+        "Visit the web address the repo had. GitHub can no longer find it."
+      ],
+      "questions": [
+        "When you deleted the repo, what did GitHub make you type before it would delete it?",
+        "When you visited the deleted repo's web address, what did GitHub show you?"
+      ]
+    },
+    {
+      "title": "Commit and push",
+      "build": [
+        "Create a new repo on GitHub, and open it in GitHub Codespaces, an editor that runs in your browser.",
+        "In Codespaces, add a text file that holds a single sentence.",
+        "Commit the file, with a short message that says what you did. Do not push yet."
+      ],
+      "run": [
+        "In another browser tab, look at the repo on GitHub. Your file is not there.",
+        "Push. Look at the repo on GitHub again. Your file is there, with your sentence in it."
+      ],
+      "questions": [
+        "When you had committed but not yet pushed, was your file on GitHub?",
+        "Imagine you add a second file and commit it, but never push. How many of your two files are on GitHub?"
+      ]
+    },
+    {
+      "title": "Change the sentence and push again",
+      "build": [
+        "Change the sentence in your file. Commit, with a new message, and push."
+      ],
+      "run": [
+        "Look at the file on GitHub. It holds the new sentence.",
+        "Look at the repo's list of commits on GitHub. Both of your commits are there, each with its message.",
+        "Open your second commit on GitHub. It shows the old sentence taken out and the new sentence put in."
+      ],
+      "questions": [
+        "When you opened your second commit on GitHub, how did it show the old sentence and the new sentence?",
+        "Imagine you change the sentence three more times, and commit and push after each change. How many more commits does GitHub list?"
+      ]
+    },
+    {
+      "title": "Revert to the previous commit",
+      "build": [
+        "Revert your second commit, and push. Do not retype the old sentence yourself: the revert puts it back."
+      ],
+      "run": [
+        "Look at the file on GitHub. It holds your first sentence again.",
+        "Look at the list of commits on GitHub. Your two earlier commits are still there, and the revert is a new commit above them."
+      ],
+      "questions": [
+        "When you reverted and pushed, did the number of commits GitHub lists go up, go down, or stay the same?",
+        "Imagine you now revert the revert, and push. Which sentence does the file on GitHub hold?"
+      ]
+    }
+  ],
+  "quizIntro": "The quiz at the start of the next class asks questions like these."
+}

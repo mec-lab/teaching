@@ -1,0 +1,49 @@
+{
+  "draft": true,
+  "picture": "This session you write a program that works, break it, and then get the working program back. Work you have pushed is safe to build on.",
+  "parts": [
+    {
+      "title": "Write a for loop",
+      "build": [
+        "Open your repo from session 1 in GitHub Codespaces. Write a Python program. It has one for loop, which prints the numbers 1 to 10, one per line."
+      ],
+      "run": [
+        "Run the program. Ten lines print, the last one 10. Commit and push. Look at your repo on GitHub: the program is there."
+      ],
+      "questions": [
+        "Imagine the loop starts at 0 instead of 1. How many lines print?",
+        "Imagine you commit the program but do not push. Is the program on GitHub?"
+      ]
+    },
+    {
+      "title": "Push a bug",
+      "build": [
+        "Put a bug in the program on purpose: change the loop so it stops one number too soon. Change nothing else."
+      ],
+      "run": [
+        "Run the program. Watch what prints, and whether Python reports an error. Commit and push the bug. Look at your repo on GitHub: the bug is there."
+      ],
+      "questions": [
+        "When you ran the program with the bug, what was the last number printed?",
+        "When you ran the program with the bug, did Python report an error?",
+        "When you pushed the bug, did GitHub tell you the program was wrong?"
+      ]
+    },
+    {
+      "title": "Revert to the previous commit",
+      "build": [
+        "Revert the commit that holds the bug, as you did in session 1, and push. Do not fix the loop yourself: the revert puts the working program back."
+      ],
+      "run": [
+        "Run the program. Count the lines that print. Look at your repo on GitHub: the bug is gone there too.",
+        "Look at the repo's list of commits on GitHub. Find the commit that holds the bug."
+      ],
+      "questions": [
+        "When you ran the program after reverting, how many lines printed?",
+        "When you looked at the list of commits after reverting, was the commit that holds the bug still listed?",
+        "When you reverted, did your text file from session 1 change?"
+      ]
+    }
+  ],
+  "quizIntro": "The quiz at the start of the next class asks questions like these."
+}
