@@ -42,14 +42,14 @@
         "text": "the small improvements are repeated in a loop to yield increasingly good robots."
       },
       "build": [
-        "The optimizer calls improve 100 times on every robot."
+        "Add a loop to the optimizer class that calls improve several times on each robot. Print the results as they occur."
       ],
       "run": [
-        "Run the whole program. For each robot, print its score at the start and at the end. The scores have climbed. Commit and push."
+        "Run the whole program. Watch each robot's score change as the loop runs. Commit and push."
       ],
       "questions": [
-        "When you ran your program, were the ten final scores all the same?",
-        "Imagine the loop runs 1000 times instead of 100. Are the final scores higher, lower, or about the same?",
+        "Imagine the loop never calls improve. What do the printed scores look like?",
+        "Imagine the loop calls improve 1000 times on each robot instead of several. Are the final scores higher, lower, or about the same?",
         "Ask your favorite AI to make you think about how to uncouple the optimizer from the simulator, then couple them again. When you're done, reset: `git restore .`"
       ]
     }
