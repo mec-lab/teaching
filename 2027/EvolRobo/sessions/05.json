@@ -8,7 +8,7 @@
         "text": "creates a bunch of robots, and sends each robot in turn to the simulator."
       },
       "build": [
-        "Write an optimizer object. For now it only prints ten lines, one for each robot it will later create."
+        "Write an optimizer object in GitHub Codespaces. For now it only prints ten lines, one for each robot it will later create."
       ],
       "run": [
         "Run the optimizer on its own. Ten lines print."
