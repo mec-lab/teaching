@@ -19,7 +19,8 @@ Text between backticks in an item is shown as something to type.
 Items are numbered automatically as session.item (5.9 is session 5, item 9).
 
 Instructions open from a session's name once its class has ended (9:45 am Eastern).
-To preview any date, add `?asof=2027-02-03` before the `#` in the address.
+To review drafts, add `?preview` before the `#` in the address: every posted session opens.
+To see the page as of some date, add `?asof=2027-02-03` instead.
 
 Rule for editing: one person or agent per file at a time. Pull before you push.
 The page loads these files over http, so to view it locally run

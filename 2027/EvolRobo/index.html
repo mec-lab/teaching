@@ -173,7 +173,9 @@ function nowEastern() {
   return p.year + "-" + p.month + "-" + p.day + "T" + p.hour + ":" + p.minute;
 }
 // A coding session's instructions open when its class ends: 9:45 am Eastern on the class date.
-function unlocked(cls) { return nowEastern() >= byN.get(cls).date + "T09:45"; }
+// ?preview opens every session at once, for reviewing drafts; the date stays the real one.
+const PREVIEW = new URLSearchParams(location.search).has("preview");
+function unlocked(cls) { return PREVIEW || nowEastern() >= byN.get(cls).date + "T09:45"; }
 // Its name opens the instructions only once they are also posted (the session has a file).
 function openable(cls) { return unlocked(cls) && !!guides.get(cls); }
 
@@ -406,6 +408,7 @@ function renderDay() {
     "then at home: ", a("Coding: " + (grad && c.grad ? c.grad : c.coding), "#" + codingView, codingView), t(" · "),
     c.readingUrl ? a(c.reading || "reading", c.readingUrl) : c.reading || "reading");
   if (c.video) dayStrip.append(t(" · "), a("video", c.video));
+  if (PREVIEW) dayStrip.prepend(t("Preview: every posted session is open · "));
   if (ASOF) dayStrip.prepend(t("Previewing " + day(ASOF.slice(0, 10)) + (ASOF.endsWith("T00:00") ? "" : " " + ASOF.slice(11)) + " · "));
 }
 
