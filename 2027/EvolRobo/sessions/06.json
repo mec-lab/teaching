@@ -1,6 +1,6 @@
 {
   "draft": true,
-  "picture": "An optimizer gradually changes one or more robots to do better at the assigned task.",
+  "picture": "An optimizer creates random robots, and then iteratively improves them.",
   "parts": [
     {
       "concept": {
