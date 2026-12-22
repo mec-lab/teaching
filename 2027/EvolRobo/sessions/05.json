@@ -8,7 +8,7 @@
         "text": "creates a bunch of robots, and sends each robot in turn to the simulator."
       },
       "build": [
-        "Write an optimizer object in GitHub Codespaces. For now it only prints ten lines, one for each robot it will later create."
+        "Write an optimizer class in GitHub Codespaces. For now it only prints ten lines, one for each robot it will later create."
       ],
       "run": [
         "Run the optimizer on its own. Ten lines print. Commit and push."
@@ -24,7 +24,7 @@
         "text": "sends back a number that measures the quality of the robot's behavior. In this session the number is random."
       },
       "build": [
-        "Write a simulator object. It hands back a number: how well a robot did. For now, a random number."
+        "Write a simulator class. It hands back a number: how well a robot did. For now, a random number."
       ],
       "run": [
         "Without using the optimizer, get two numbers from the simulator. Print them. Commit and push."
@@ -40,7 +40,7 @@
         "text": "its body, brain and environment determine its behavior."
       },
       "build": [
-        "Write a robot object. For now it is empty."
+        "Write a robot class. For now it is empty."
       ],
       "run": [
         "Create one robot on its own. Nothing prints. Commit and push."
@@ -53,7 +53,7 @@
     {
       "title": "Wire them up",
       "build": [
-        "The optimizer creates ten robots, hands each to the simulator, and prints the number the simulator hands back, one per line. No object does another's job."
+        "The optimizer creates ten robots, hands each to the simulator, and prints the number the simulator hands back, one per line. No class does another's job."
       ],
       "run": [
         "Run the whole program. Ten lines print. Commit and push."
@@ -61,8 +61,8 @@
       "questions": [
         "Imagine the optimizer creates three robots instead of ten. How many lines print?",
         "Imagine the optimizer hands each robot to the simulator twice. How many numbers does the simulator hand back?",
-        "Imagine the simulator is deleted. Which of the other two objects can no longer do its job?",
-        "Ask your favorite AI to make you think about how to uncouple your three objects, then couple them again. When you're done, reset: `git restore .`"
+        "Imagine the simulator is deleted. Which of the other two classes can no longer do its job?",
+        "Ask your favorite AI to make you think about how to uncouple your three classes, then couple them again. When you're done, reset: `git restore .`"
       ]
     }
   ],
