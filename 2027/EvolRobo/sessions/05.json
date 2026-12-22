@@ -1,0 +1,33 @@
+{
+  "draft": true,
+  "picture": "This session you build the skeleton of everything that follows. An optimizer creates robots, and a simulator tells it how well each one did.",
+  "concepts": [
+    {
+      "term": "Robot",
+      "text": "its body, brain and environment determine its behavior."
+    },
+    {
+      "term": "Optimizer",
+      "text": "creates a bunch of robots, and sends each robot in turn to the simulator."
+    },
+    {
+      "term": "Simulator",
+      "text": "sends back a number that measures the quality of the robot's behavior. In this session the number is random."
+    }
+  ],
+  "build": [
+    "Write three objects: a robot, a simulator, an optimizer.",
+    "The optimizer creates ten robots and hands each to the simulator.",
+    "The simulator hands back a number: how well that robot did. For now, a random number.",
+    "The optimizer prints each number. No object does another's job.",
+    "Run it. When ten lines print, upload a screenshot to Brightspace before the next class."
+  ],
+  "quizIntro": "The quiz at the start of the next class asks questions like these. Give them to an AI of your choice and have it quiz you with more like them, on your own code.",
+  "questions": [
+    "Imagine the optimizer creates three robots instead of ten. What prints?",
+    "Imagine the simulator always hands back 7. What prints?",
+    "Imagine commenting out the line where the simulator hands back its number. What prints?",
+    "Imagine the optimizer hands the same robot to the simulator ten times. Could you tell from the printout?",
+    "Imagine the simulator ignores the robot it is handed and creates one of its own. What changes in the printout?"
+  ]
+}

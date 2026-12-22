@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evolutionary robotics schedule</title>
-<meta name="claude:search" content="Course map for an evolutionary robotics class in spring 2027. The page opens with a single circle for the course; clicking it unfolds either the segments of the lecture series or the tree of coding sessions, chosen with the links at the top. Clicking an open circle folds everything under it. A menu at the top finds any class by its date. Under the links, one line gives the day's timetable for the next class, or for the class chosen in the menu: its date, coding at 8:30, the quiz at 9:00, the lecture at 9:15, then video and reading at home; the coding and lecture names in that line open the class in the tree. A plain expandable tree diagram, also a syllabus map or schedule tree.">
+<meta name="claude:search" content="Course map for an evolutionary robotics class in spring 2027. The page opens with a single circle for the course; clicking it unfolds either the segments of the lecture series or the tree of coding sessions, chosen with the links at the top. Clicking an open circle folds everything under it. A menu at the top finds any class by its date. Under the links, one line gives the day's timetable for the next class, or for the class chosen in the menu: its date, the quiz at 8:30, the lecture at 8:45, then coding and reading at home; the lecture and coding names in that line open the class in the tree. Coding is homework: once a class has ended, the name of its coding session in the coding tree opens that session's instructions in a panel on the same page. A plain expandable tree diagram, also a syllabus map or schedule tree.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap">
 <style>
 /* Layout idea: an empty page holding one tree that grows to the right from a single circle. */
@@ -60,6 +60,31 @@ svg { display: block; }
 .node.branch.closed.found .dot, .node.leaf.found .dot { fill: var(--accent); }
 .node:focus { outline: none; }
 .node:focus-visible .hit { stroke: var(--accent); stroke-width: 2; }
+/* A coding session whose class has ended: its name opens the instructions. */
+.node.unlocked .name { text-decoration: underline; cursor: pointer; }
+.node.unlocked .name:hover { fill: var(--accent); }
+.node .name:focus { outline: none; }
+.node .ring { fill: none; pointer-events: none; }
+.node .name:focus-visible + .ring { stroke: var(--accent); stroke-width: 2; }
+/* The instructions panel. */
+#guide { position: fixed; top: 0; right: 0; bottom: 0; z-index: 1; box-sizing: border-box; width: min(460px, 100%); overflow: auto;
+  padding: 14px 22px 28px; background: var(--paper); border-left: 1px solid var(--rule); font-size: 15px; line-height: 1.5; }
+#guide[hidden] { display: none; }
+/* On a wide window the tree and the header keep to the left of the open panel. */
+@media (min-width: 900px) { body.with-guide #stage { margin-right: 460px; } body.with-guide header { right: 460px; } }
+#guide-close { float: right; font: inherit; font-size: 14px; color: var(--muted); background: none; border: 0; padding: 0; margin: 0 0 8px 16px;
+  cursor: pointer; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+#guide-close:hover { color: var(--ink); }
+#guide-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#guide h2 { font-size: 17px; font-weight: 500; margin: 0 0 14px; }
+#guide h2:focus { outline: none; }
+#guide h3 { font-size: 15px; font-weight: 500; margin: 20px 0 6px; }
+#guide p { margin: 0 0 8px; }
+#guide ol { list-style: none; margin: 0; padding: 0; }
+#guide li { display: grid; grid-template-columns: 3.3em 1fr; align-items: baseline; margin-bottom: 6px; }
+#guide .id, #guide .draft { font-family: var(--font-num); font-size: 12px; font-weight: 400; color: var(--muted); }
+#guide .draft { margin-left: 6px; }
+#guide b { font-weight: 500; }
 </style>
 </head>
 <body>
@@ -73,72 +98,35 @@ svg { display: block; }
 <p id="day"></p>
 </header>
 <div id="stage"><svg id="svg" role="tree" aria-label="Evolutionary robotics, spring 2027"><g id="links"></g><g id="nodes"></g></svg></div>
+<aside id="guide" aria-labelledby="guide-title" hidden>
+  <button type="button" id="guide-close">Close</button>
+  <h2 id="guide-title" tabindex="-1"></h2>
+  <div id="guide-body"></div>
+</aside>
 
-<script>
+<script type="module">
 // ---------------------------------------------------------------------------
-// Course data. Edit here.
+// Course content lives in separate files; nothing about the course is written here.
+//   data/schedule.json   the classes: number, date, lecture (optional: reading, readingUrl, video)
+//   data/lectures.json   the lecture tree: a branch is { name, children }; a number is that class's lecture
+//   data/coding.json     the coding tree: order (top to bottom), parent (which session each sits under),
+//                        sessions (each one's name, and grad: the CS5060 name where it differs)
+//   sessions/NN.json     one coding session's instructions, fetched when its panel is opened
 // ---------------------------------------------------------------------------
-// One entry per class: number, date, lecture, and the coding session that day
-// (grad: the CS5060 name where it differs). Optional, for the day strip:
-// video (URL of the lecture's second part), reading (text), readingUrl (its link).
-const CLASSES = [
-  { n: 1,  date: "2027-01-19", lecture: "Course logistics; why robots?", coding: "Tracking your progress on github" },
-  { n: 2,  date: "2027-01-21", lecture: "A short history of AI", coding: "Building on your prior work" },
-  { n: 3,  date: "2027-01-26", lecture: "Embodied cognition", coding: "Teaching Copilot to teach you" },
-  { n: 4,  date: "2027-01-28", lecture: "Evolutionary algorithms", coding: "Test harnesses" },
-  { n: 5,  date: "2027-02-02", lecture: "Gradient descent", coding: "Optimize simulated robots" },
-  { n: 6,  date: "2027-02-04", lecture: "Physical simulation", coding: "Optimizers" },
-  { n: 7,  date: "2027-02-09", lecture: "Artificial neural networks", coding: "Simulated robots" },
-  { n: 8,  date: "2027-02-11", lecture: "The first years of evolutionary robotics", coding: "Hill Climber", grad: "Gradient descent" },
-  { n: 9,  date: "2027-02-16", lecture: "CTRNNs", coding: "Simulation (MuJoCo)", grad: "Simulation (diff-taichi)" },
-  { n: 10, date: "2027-02-18", lecture: "Minimal cognition, part I", coding: "Robot" },
-  { n: 11, date: "2027-02-23", lecture: "Minimal cognition, part II", coding: "Genotype", grad: "Parameterization" },
-  { n: 12, date: "2027-02-25", lecture: "Active categorical perception", coding: "Phenotype", grad: "Forward pass" },
-  { n: 13, date: "2027-03-04", lecture: "Legged locomotion", coding: "Fitness", grad: "Loss" },
-  { n: 14, date: "2027-03-16", lecture: "Bipedal locomotion", coding: "Selection", grad: "Back propagation" },
-  { n: 15, date: "2027-03-18", lecture: "NEAT", coding: "Reproduction", grad: "Parameter updating" },
-  { n: 16, date: "2027-03-23", lecture: "HyperNEAT", coding: "Body" },
-  { n: 17, date: "2027-03-25", lecture: "The GOLEM project", coding: "Brain" },
-  { n: 18, date: "2027-03-30", lecture: "Resilient machines", coding: "Parts", grad: "Masses" },
-  { n: 19, date: "2027-04-01", lecture: "Transferability", coding: "Joints", grad: "Springs" },
-  { n: 20, date: "2027-04-06", lecture: "Self-replicating robots", coding: "Sensors" },
-  { n: 21, date: "2027-04-08", lecture: "Swarm robotics", coding: "Motors" },
-  { n: 22, date: "2027-04-13", lecture: "The evolution of communication", coding: "Neurons" },
-  { n: 23, date: "2027-04-15", lecture: "Rigid robots", coding: "Synapses" },
-  { n: 24, date: "2027-04-20", lecture: "Final projects", coding: "Parallel Hill Climber", grad: "Parallel gradient descent" },
-  { n: 25, date: "2027-04-22", lecture: "Soft robots", coding: "Final project" },
-  { n: 26, date: "2027-04-27", lecture: "Differentiable robots", coding: "Developing your idea" },
-  { n: 27, date: "2027-04-29", lecture: "Meta-robots", coding: "A/B Testing" },
-  { n: 28, date: "2027-05-04", lecture: "Biological robots (xenobots)", coding: "Data collection" },
-  { n: 29, date: "2027-05-06", lecture: "Self-reproducing xenobots", coding: "Data analysis" },
-];
-
-// The tree. A branch is { name, children }. A number stands for that class's lecture.
-// Date spans are worked out from the classes under each branch.
-const COURSE = {
-  name: "Evolutionary robotics",
-  when: "Spring 2027",
-  children: [
-    { name: "Introduction", children: [1, 2, 3] },
-    { name: "Tools of the trade", children: [4, 5, 6, 7] },
-    { name: "History", children: [8, 9, 10, 11, 12] },
-    { name: "Locomotion", children: [13, 14] },
-    { name: "Challenges", children: [
-      { name: "Encodings", children: [15, 16] },
-      { name: "The reality gap", children: [17, 18, 19] },
-      { name: "Scalability", children: [20] },
-    ] },
-    { name: "Collective robotics", children: [21, 22] },
-    { name: "Evolving bodies and brains", children: [23, 24, 25, 26, 27, 28, 29] },
-  ],
-};
-
-// The coding tree. Each coding session is a node, named by its class number.
-// PARENT says which session each one sits under (none: directly under the course).
-// CODING_ORDER is the top-to-bottom order of the tree.
-const PARENT = { 6: 5, 7: 5, 25: 5, 8: 6, 24: 6, 9: 7, 10: 7, 11: 8, 12: 8, 13: 8, 14: 8, 15: 8,
-                 16: 10, 17: 10, 18: 16, 19: 16, 20: 16, 21: 16, 22: 17, 23: 17, 26: 25, 27: 25, 28: 25, 29: 25 };
-const CODING_ORDER = [1, 2, 3, 4, 5, 6, 8, 11, 12, 13, 14, 15, 24, 7, 9, 10, 16, 18, 19, 20, 21, 17, 22, 23, 25, 26, 27, 28, 29];
+async function load(file) {
+  const r = await fetch(file, { cache: "no-cache" });
+  if (!r.ok) throw new Error(file + ": " + r.status);
+  return r.json();
+}
+let SCHEDULE, COURSE, CODING;
+try {
+  [SCHEDULE, COURSE, CODING] = await Promise.all(["data/schedule.json", "data/lectures.json", "data/coding.json"].map(load));
+} catch (e) {
+  document.getElementById("day").textContent = "The course content could not be loaded. Try reloading the page.";
+  throw e;
+}
+const CLASSES = SCHEDULE.classes.map(c => Object.assign({}, c, { coding: CODING.sessions[c.n].name, grad: CODING.sessions[c.n].grad }));
+const PARENT = CODING.parent, CODING_ORDER = CODING.order;
 
 // ---------------------------------------------------------------------------
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -151,6 +139,23 @@ function span(a, b) {
   return MONTHS[x.getMonth()] + " " + x.getDate() + " – " +
     (x.getMonth() === y.getMonth() ? "" : MONTHS[y.getMonth()] + " ") + y.getDate();
 }
+
+// The time now, as Eastern wall-clock time "YYYY-MM-DDTHH:MM", whatever the viewer's own time zone.
+// ?asof=2027-02-03 or ?asof=2027-02-02T09:45 (Eastern; no time means midnight) previews the page as of then.
+const ASOF = (() => {
+  const m = /^(\d{4}-\d{2}-\d{2})(?:[T ](\d{1,2}):(\d{2}))?$/.exec(new URLSearchParams(location.search).get("asof") || "");
+  return m ? m[1] + "T" + (m[2] || "00").padStart(2, "0") + ":" + (m[3] || "00") : null;
+})();
+const EASTERN = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23",
+  year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+function nowEastern() {
+  if (ASOF) return ASOF;
+  const p = {};
+  EASTERN.formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+  return p.year + "-" + p.month + "-" + p.day + "T" + p.hour + ":" + p.minute;
+}
+// A coding session's instructions open when its class ends: 9:45 am Eastern on the class date.
+function unlocked(cls) { return nowEastern() >= byN.get(cls).date + "T09:45"; }
 
 // Build the node objects.
 const byN = new Map(CLASSES.map(c => [c.n, c]));
@@ -166,7 +171,7 @@ function build(spec, parent, depth, grad) {
   node.children = spec.children.map(s => build(s, node, depth + 1, grad));
   if (spec.cls) {
     const c = byN.get(spec.cls);
-    node.cls = c.n;
+    node.cls = c.n; node.session = true;
     node.name = grad && c.grad ? c.grad : c.coding;
     node.when = c.n + " · " + day(c.date);
   } else {
@@ -210,10 +215,19 @@ function make(node) {
   const dot = s("circle", { class: "dot", r: radius(node) });
   const name = s("text", { class: "name", x: TEXT, y: -3 }); name.textContent = node.name;
   const when = s("text", { class: "when", x: TEXT, y: 14 }); when.textContent = node.when;
-  g.append(hit, dot, name, when);
+  const ring = s("rect", { class: "ring", rx: 3, x: TEXT - 4, y: -20, height: 22 });   // shows keyboard focus on the name
+  g.append(hit, dot, name, ring, when);
   gNodes.append(g);
   const w = TEXT + Math.max(name.getComputedTextLength(), when.getComputedTextLength());
   hit.setAttribute("x", -14); hit.setAttribute("y", -20); hit.setAttribute("width", w + 22); hit.setAttribute("height", 40);
+  ring.setAttribute("width", name.getComputedTextLength() + 8);
+  if (node.session) {
+    // Once the session is unlocked its name opens the instructions; the circle still folds and unfolds.
+    name.addEventListener("click", e => { if (unlocked(node.cls)) { e.stopPropagation(); openGuide(node.cls, name); } });
+    name.addEventListener("keydown", e => {
+      if ((e.key === "Enter" || e.key === " ") && unlocked(node.cls)) { e.preventDefault(); e.stopPropagation(); openGuide(node.cls, name); }
+    });
+  }
   if (branch) {
     g.setAttribute("tabindex", "0");
     g.addEventListener("click", () => toggle(node));
@@ -221,7 +235,19 @@ function make(node) {
   }
   const link = node.parent ? s("path", { class: "link" }) : null;
   if (link) gLinks.append(link);
-  return { node, g, link, w };
+  return { node, g, link, w, name };
+}
+// Mark the coding sessions whose class has ended, and make their names reachable by keyboard.
+function applyLocks() {
+  shown.forEach(v => {
+    if (!v.node.session) return;
+    const u = unlocked(v.node.cls);
+    v.g.classList.toggle("unlocked", u);
+    if (u) {
+      v.name.setAttribute("tabindex", "0"); v.name.setAttribute("role", "button");
+      v.name.setAttribute("aria-label", "Instructions for session " + v.node.cls + ": " + v.node.name);
+    } else ["tabindex", "role", "aria-label"].forEach(k => v.name.removeAttribute(k));
+  });
 }
 
 function foldAll(node) { node.open = false; node.children.forEach(foldAll); }
@@ -282,6 +308,7 @@ function update(animate) {
     v.g.classList.toggle("found", found !== null && n.cls === found);
     if (n.children.length) v.g.setAttribute("aria-expanded", String(n.open));
   });
+  applyLocks();
 
   // 6. move
   const still = !animate || matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -334,8 +361,8 @@ gotoDate.addEventListener("change", () => {
 // ---- day strip ------------------------------------------------------------
 // The first class today or later; once the term is over, the last class.
 function nextClass() {
-  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  return (byDate.find(c => toDate(c.date) >= today) || byDate[byDate.length - 1]).n;
+  const today = nowEastern().slice(0, 10);
+  return (byDate.find(c => c.date >= today) || byDate[byDate.length - 1]).n;
 }
 const dayStrip = document.getElementById("day");
 let dayCls = nextClass(), dayAuto = true;   // the class in the strip; auto: nobody has chosen one yet
@@ -353,12 +380,76 @@ function renderDay() {
   };
   dayStrip.replaceChildren(
     dayAuto ? "Next class: " : "", t(day(c.date)), t(" · "),
-    t("8:30"), " ", a("Coding: " + (grad && c.grad ? c.grad : c.coding), "#" + codingView, codingView), t(" · "),
-    t("9:00"), " Quiz", t(" · "),
-    t("9:15"), " ", a("Lecture: " + c.lecture, "#lectures", "lectures"), t(" · "),
-    "then at home: ", c.video ? a("video", c.video) : "video", " and ",
+    t("8:30"), " Quiz", t(" · "),
+    t("8:45"), " ", a("Lecture: " + c.lecture, "#lectures", "lectures"), t(" · "),
+    "then at home: ", a("Coding: " + (grad && c.grad ? c.grad : c.coding), "#" + codingView, codingView), t(" · "),
     c.readingUrl ? a(c.reading || "reading", c.readingUrl) : c.reading || "reading");
+  if (c.video) dayStrip.append(t(" · "), a("video", c.video));
+  if (ASOF) dayStrip.prepend(t("Previewing " + day(ASOF.slice(0, 10)) + (ASOF.endsWith("T00:00") ? "" : " " + ASOF.slice(11)) + " · "));
 }
+
+// ---- instructions panel ---------------------------------------------------
+const guide = document.getElementById("guide"), guideTitle = document.getElementById("guide-title"), guideBody = document.getElementById("guide-body");
+let guideCls = null, guideFrom = null;   // the session whose instructions are open, and the name that opened them
+// A session's file: its entry, null when there is no file (not posted yet), false when it could not be fetched.
+// An entry: picture (text), concepts (list of { term, text }), build (list), quizIntro (text), questions (list).
+// Optional: draft (true shows "Draft" by the heading); grad, a whole entry of the same shape for the CS5060 view.
+// Every item is shown with an identifier, session.item (5.9 is session 5, item 9), counted from its position.
+const guides = new Map();
+async function loadGuide(cls) {
+  if (guides.has(cls)) return guides.get(cls);
+  try {
+    const r = await fetch("sessions/" + String(cls).padStart(2, "0") + ".json", { cache: "no-cache" });
+    if (r.ok) guides.set(cls, await r.json()); else if (r.status === 404) guides.set(cls, null); else return false;
+  } catch (e) { return false; }
+  return guides.get(cls);
+}
+async function renderGuide() {
+  const cls = guideCls, c = byN.get(cls);
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const title = () => { guideTitle.textContent = "Session " + c.n + ": " + (view === "coding-grad" && c.grad ? c.grad : c.coding); };
+  title();
+  if (!guides.has(cls)) guideBody.replaceChildren();
+  const file = await loadGuide(cls);
+  if (guideCls !== cls) return;   // another session was opened meanwhile
+  title();
+  if (file === false) { guideBody.replaceChildren(el("p", "These instructions could not be loaded. Try again in a moment.")); return; }
+  const g = file && (view === "coding-grad" && file.grad || file);
+  if (!g) { guideBody.replaceChildren(el("p", "Instructions for this session are not posted yet.")); return; }
+  let k = 0;   // items are numbered in one run through the whole panel
+  const items = list => {
+    const l = el("ol");
+    list.forEach(i => {
+      const li = el("li"), body = el("span");
+      if (typeof i === "string") body.textContent = i; else body.append(el("b", i.term), ": " + i.text);
+      li.append(el("span", c.n + "." + ++k, "id"), body);
+      l.append(li);
+    });
+    return l;
+  };
+  if (g.draft) guideTitle.append(" ", el("span", "Draft", "draft"));
+  guideBody.replaceChildren(
+    el("h3", "Big picture"), items([g.picture].concat(g.concepts)),
+    el("h3", "Build"), items(g.build),
+    el("h3", "Example quiz questions"), el("p", g.quizIntro), items(g.questions));
+}
+function openGuide(cls, from) {
+  guideCls = cls; guideFrom = from;
+  renderGuide();
+  guide.hidden = false; guide.scrollTop = 0;
+  document.body.classList.add("with-guide"); update(false);
+  guideTitle.focus();
+}
+function closeGuide() {
+  if (guideCls === null) return;
+  guideCls = null; guide.hidden = true;
+  document.body.classList.remove("with-guide"); update(false);
+  if (guideFrom && guideFrom.isConnected) guideFrom.focus();
+  guideFrom = null;
+}
+document.getElementById("guide-close").addEventListener("click", closeGuide);
+addEventListener("keydown", e => { if (e.key === "Escape") closeGuide(); });
+if (!ASOF) setInterval(applyLocks, 30000);   // a node unlocks while the page is open
 
 function route() {
   const h = location.hash.slice(1);
@@ -371,6 +462,7 @@ function route() {
     if (v === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
   renderDay();   // before the tree is placed: the strip's height sets where the tree starts
+  if (guideCls !== null) { if (view === "lectures") closeGuide(); else renderGuide(); }   // the other course's version, or none
   if (found === null) update(false); else reveal(found, false);   // keep the found class found in the new view
 }
 addEventListener("hashchange", route);
@@ -382,6 +474,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
     const t = v.g.querySelectorAll("text");
     v.w = TEXT + Math.max(t[0].getComputedTextLength(), t[1].getComputedTextLength());
     v.g.querySelector(".hit").setAttribute("width", v.w + 22);
+    v.g.querySelector(".ring").setAttribute("width", t[0].getComputedTextLength() + 8);
   });
   update(false);
 });
