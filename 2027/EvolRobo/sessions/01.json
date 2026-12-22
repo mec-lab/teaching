@@ -20,7 +20,7 @@
     {
       "title": "Commit and push",
       "build": [
-        "Create a new repo on GitHub, and open it in GitHub Codespaces, an editor that runs in your browser.",
+        "Create a new repo on GitHub, with a README file in it. Open the repo in GitHub Codespaces, an editor that runs in your browser.",
         "In Codespaces, add a text file that holds a single sentence.",
         "Commit the file, with a short message that says what you did. Do not push yet."
       ],
