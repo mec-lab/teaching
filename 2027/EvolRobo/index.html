@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evolutionary robotics schedule</title>
-<meta name="claude:search" content="Course map for an evolutionary robotics class in spring 2027. The page opens with a single circle for the course; clicking it unfolds either the segments of the lecture series or the tree of coding sessions, chosen with the links at the top. Clicking an open circle folds everything under it. A menu at the top finds any class by its date. Under the links, one line gives the day's timetable for the next class, or for the class chosen in the menu: its date, the quiz at 8:30, the lecture at 8:45, then coding and reading at home; the lecture and coding names in that line open the class in the tree. Coding is homework: once a class has ended, the name of its coding session in the coding tree opens that session's instructions in a panel on the same page. A plain expandable tree diagram, also a syllabus map or schedule tree.">
+<meta name="claude:search" content="Course map for an evolutionary robotics class in spring 2027. The page opens with a single circle for the course; clicking it unfolds either the segments of the lecture series or the tree of coding sessions, chosen with the links at the top. Clicking an open circle folds everything under it. A menu at the top finds any class by its date. Under the links, one line gives the day's timetable for the next class, or for the class chosen in the menu: its date, the quiz at 8:30, the lecture at 8:45, then coding and reading at home; the lecture and coding names in that line open the class in the tree. Coding is homework: once a class has ended and its coding session's instructions are posted, the session's name in the coding tree opens them in a panel on the same page. A plain expandable tree diagram, also a syllabus map or schedule tree.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap">
 <style>
 /* Layout idea: an empty page holding one tree that grows to the right from a single circle. */
@@ -60,7 +60,7 @@ svg { display: block; }
 .node.branch.closed.found .dot, .node.leaf.found .dot { fill: var(--accent); }
 .node:focus { outline: none; }
 .node:focus-visible .hit { stroke: var(--accent); stroke-width: 2; }
-/* A coding session whose class has ended: its name opens the instructions. */
+/* A coding session whose class has ended and whose instructions are posted: its name opens them. */
 .node.unlocked .name { text-decoration: underline; cursor: pointer; }
 .node.unlocked .name:hover { fill: var(--accent); }
 .node .name:focus { outline: none; }
@@ -156,6 +156,8 @@ function nowEastern() {
 }
 // A coding session's instructions open when its class ends: 9:45 am Eastern on the class date.
 function unlocked(cls) { return nowEastern() >= byN.get(cls).date + "T09:45"; }
+// Its name opens the instructions only once they are also posted (the session has a file).
+function openable(cls) { return unlocked(cls) && !!guides.get(cls); }
 
 // Build the node objects.
 const byN = new Map(CLASSES.map(c => [c.n, c]));
@@ -223,9 +225,9 @@ function make(node) {
   ring.setAttribute("width", name.getComputedTextLength() + 8);
   if (node.session) {
     // Once the session is unlocked its name opens the instructions; the circle still folds and unfolds.
-    name.addEventListener("click", e => { if (unlocked(node.cls)) { e.stopPropagation(); openGuide(node.cls, name); } });
+    name.addEventListener("click", e => { if (openable(node.cls)) { e.stopPropagation(); openGuide(node.cls, name); } });
     name.addEventListener("keydown", e => {
-      if ((e.key === "Enter" || e.key === " ") && unlocked(node.cls)) { e.preventDefault(); e.stopPropagation(); openGuide(node.cls, name); }
+      if ((e.key === "Enter" || e.key === " ") && openable(node.cls)) { e.preventDefault(); e.stopPropagation(); openGuide(node.cls, name); }
     });
   }
   if (branch) {
@@ -237,11 +239,11 @@ function make(node) {
   if (link) gLinks.append(link);
   return { node, g, link, w, name };
 }
-// Mark the coding sessions whose class has ended, and make their names reachable by keyboard.
+// Mark the coding sessions whose class has ended and whose instructions are posted, and make their names reachable by keyboard.
 function applyLocks() {
   shown.forEach(v => {
     if (!v.node.session) return;
-    const u = unlocked(v.node.cls);
+    const u = openable(v.node.cls);
     v.g.classList.toggle("unlocked", u);
     if (u) {
       v.name.setAttribute("tabindex", "0"); v.name.setAttribute("role", "button");
@@ -451,7 +453,10 @@ function closeGuide() {
 }
 document.getElementById("guide-close").addEventListener("click", closeGuide);
 addEventListener("keydown", e => { if (e.key === "Escape") closeGuide(); });
-if (!ASOF) setInterval(applyLocks, 30000);   // a node unlocks while the page is open
+// Find out which of the sessions whose class has ended have instructions posted.
+function probe() { CLASSES.forEach(c => { if (unlocked(c.n) && !guides.has(c.n)) loadGuide(c.n).then(applyLocks); }); }
+probe();
+if (!ASOF) setInterval(() => { probe(); applyLocks(); }, 30000);   // a node unlocks while the page is open
 
 function route() {
   const h = location.hash.slice(1);
