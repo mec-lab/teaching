@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evolutionary robotics schedule</title>
-<meta name="claude:search" content="Course map for an evolutionary robotics class in spring 2027. The page opens with a single circle for the course; clicking it unfolds the segments of the lecture series with their date spans, and clicking a segment unfolds its lectures. Clicking an open circle folds everything under it. A plain expandable tree diagram, also a syllabus map or schedule tree.">
+<meta name="claude:search" content="Course map for an evolutionary robotics class in spring 2027. The page opens with a single circle for the course; clicking it unfolds either the segments of the lecture series or the tree of coding sessions, chosen with the links at the top. Clicking an open circle folds everything under it. A plain expandable tree diagram, also a syllabus map or schedule tree.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap">
 <style>
 /* Layout idea: an empty page holding one tree that grows to the right from a single circle. */
@@ -28,6 +28,11 @@
 html, body { height: 100%; margin: 0; }
 body { background: var(--paper); color: var(--ink); font-family: var(--font-body); }
 #stage { height: 100%; overflow: auto; }
+nav { position: fixed; top: 0; left: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 14px 20px; font-size: 14px; background: var(--paper); }
+nav a { color: var(--muted); text-decoration: none; padding-bottom: 2px; border-bottom: 1.5px solid transparent; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 svg { display: block; }
 .link { fill: none; stroke: var(--rule); stroke-width: 1.25; }
 .node .dot { stroke: var(--ink); stroke-width: 1.5; fill: var(--paper); }
@@ -46,6 +51,11 @@ svg { display: block; }
 </style>
 </head>
 <body>
+<nav aria-label="View">
+  <a href="#lectures" id="nav-lectures">Lectures</a>
+  <a href="#coding" id="nav-coding">Coding (CS3060)</a>
+  <a href="#coding-grad" id="nav-coding-grad">Coding (CS5060)</a>
+</nav>
 <div id="stage"><svg id="svg" role="tree" aria-label="Evolutionary robotics, spring 2027"><g id="links"></g><g id="nodes"></g></svg></div>
 
 <script>
@@ -106,6 +116,13 @@ const COURSE = {
   ],
 };
 
+// The coding tree. Each coding session is a node, named by its class number.
+// PARENT says which session each one sits under (none: directly under the course).
+// CODING_ORDER is the top-to-bottom order of the tree.
+const PARENT = { 6: 5, 7: 5, 25: 5, 8: 6, 24: 6, 9: 7, 10: 7, 11: 8, 12: 8, 13: 8, 14: 8, 15: 8,
+                 16: 10, 17: 10, 18: 16, 19: 16, 20: 16, 21: 16, 22: 17, 23: 17, 26: 25, 27: 25, 28: 25, 29: 25 };
+const CODING_ORDER = [1, 2, 3, 4, 5, 6, 8, 11, 12, 13, 14, 15, 24, 7, 9, 10, 16, 18, 19, 20, 21, 17, 22, 23, 25, 26, 27, 28, 29];
+
 // ---------------------------------------------------------------------------
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -121,27 +138,46 @@ function span(a, b) {
 // Build the node objects.
 const byN = new Map(CLASSES.map(c => [c.n, c]));
 let nextId = 0;
-function build(spec, parent, depth) {
+// A spec is a class number (a lecture), { cls, children } (a coding session), or { name, children } (a group).
+function build(spec, parent, depth, grad) {
   const node = { id: "n" + nextId++, parent, depth, open: false, children: [] };
   if (typeof spec === "number") {
     const c = byN.get(spec);
-    node.name = c.lecture; node.when = day(c.date); node.first = node.last = c.date;
+    node.name = c.lecture; node.when = c.n + " · " + day(c.date); node.first = node.last = c.date;
+    return node;
+  }
+  node.children = spec.children.map(s => build(s, node, depth + 1, grad));
+  if (spec.cls) {
+    const c = byN.get(spec.cls);
+    node.name = grad && c.grad ? c.grad : c.coding;
+    node.when = c.n + " · " + day(c.date);
   } else {
     node.name = spec.name;
-    node.children = spec.children.map(s => build(s, node, depth + 1));
     node.first = node.children[0].first;
     node.last = node.children[node.children.length - 1].last;
     node.when = spec.when || span(node.first, node.last);
   }
   return node;
 }
-const root = build(COURSE, null, 0);
+function codingSpec() {
+  const specs = new Map(CODING_ORDER.map(n => [n, { cls: n, children: [] }]));
+  const top = [];
+  CODING_ORDER.forEach(n => (PARENT[n] ? specs.get(PARENT[n]).children : top).push(specs.get(n)));
+  return { name: COURSE.name, when: COURSE.when, children: top };
+}
+// One tree per view, built once so each keeps its own folds.
+const ROOTS = {
+  "lectures": build(COURSE, null, 0, false),
+  "coding": build(codingSpec(), null, 0, false),
+  "coding-grad": build(codingSpec(), null, 0, true),
+};
+let root = ROOTS["lectures"];
 
 // ---- drawing --------------------------------------------------------------
 const NS = "http://www.w3.org/2000/svg";
 const svg = document.getElementById("svg"), gLinks = document.getElementById("links"), gNodes = document.getElementById("nodes");
 const stage = document.getElementById("stage");
-const ROW = 46, GAP = 64, PAD = 40, TEXT = 16;
+const ROW = 46, GAP = 64, PAD = 40, TOP = 76, TEXT = 16;
 const shown = new Map();   // id -> { node, g, link, x, y, a, fx, fy, fa, tx, ty, ta, dying, w }
 function s(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
 function radius(node) { return node.children.length ? (node.depth === 0 ? 10 : 7) : 3.5; }
@@ -206,9 +242,9 @@ function update(animate) {
 
   // 4. centre the tree in the window when it fits
   const W = stage.clientWidth, H = stage.clientHeight;
-  const ox = Math.max(PAD, (W - contentW) / 2), oy = Math.max(PAD + 10, (H - contentH) / 2);
+  const ox = Math.max(PAD, (W - contentW) / 2), oy = Math.max(TOP, (H - contentH) / 2);
   svg.setAttribute("width", Math.max(W, contentW + 2 * PAD));
-  svg.setAttribute("height", Math.max(H, contentH + 2 * PAD + 20));
+  svg.setAttribute("height", Math.max(H, contentH + TOP + PAD));
 
   // 5. targets
   shown.forEach((v, id) => {
@@ -246,7 +282,19 @@ function update(animate) {
   })(t0);
 }
 
-update(false);
+function route() {
+  const h = location.hash.slice(1), view = ROOTS[h] ? h : "lectures";
+  cancelAnimationFrame(update.frame);
+  shown.clear(); gNodes.replaceChildren(); gLinks.replaceChildren();
+  root = ROOTS[view];
+  Object.keys(ROOTS).forEach(v => {
+    const a = document.getElementById("nav-" + v);
+    if (v === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  update(false);
+}
+addEventListener("hashchange", route);
+route();
 addEventListener("resize", () => update(false));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
   // labels were measured before the web font arrived: measure again
