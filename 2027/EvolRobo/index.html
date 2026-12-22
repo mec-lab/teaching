@@ -84,6 +84,8 @@ svg { display: block; }
 #guide li { display: grid; grid-template-columns: 3.3em 1fr; align-items: baseline; margin-bottom: 6px; }
 #guide .id, #guide .draft { font-family: var(--font-num); font-size: 12px; font-weight: 400; color: var(--muted); }
 #guide .draft { margin-left: 6px; }
+#guide .sub { font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+#guide .note { margin-top: 20px; color: var(--muted); }
 #guide b { font-weight: 500; }
 </style>
 </head>
@@ -394,8 +396,9 @@ function renderDay() {
 const guide = document.getElementById("guide"), guideTitle = document.getElementById("guide-title"), guideBody = document.getElementById("guide-body");
 let guideCls = null, guideFrom = null;   // the session whose instructions are open, and the name that opened them
 // A session's file: its entry, null when there is no file (not posted yet), false when it could not be fetched.
-// An entry: picture (text), concepts (list of { term, text }), build (list), watch (list: things to try and watch,
-// shown at the end of Build), quizIntro (text), questions (list).
+// An entry: picture (text), parts (list; each part is one concept { term, text }, its build list and its questions list,
+// shown in that order, one concept at a time), quizIntro (text, shown once at the end).
+// (An older flat shape is still understood: concepts, build, watch, questions.)
 // Optional: draft (true shows "Draft" by the heading); grad, a whole entry of the same shape for the CS5060 view.
 // Every item is shown with an identifier, session.item (5.9 is session 5, item 9), counted from its position.
 const guides = new Map();
@@ -431,6 +434,18 @@ async function renderGuide() {
     return l;
   };
   if (g.draft) guideTitle.append(" ", el("span", "Draft", "draft"));
+  if (g.parts) {
+    // One concept at a time: each part reveals a concept, then says what to build, then gives example quiz questions.
+    const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+    const body = [el("h3", "Big picture"), items([g.picture])];
+    g.parts.forEach(p => body.push(
+      el("h3", p.concept.term), items([cap(p.concept.text)]),
+      el("p", "Build", "sub"), items(p.build),
+      el("p", "Example quiz questions", "sub"), items(p.questions)));
+    if (g.quizIntro) body.push(el("p", g.quizIntro, "note"));
+    guideBody.replaceChildren(...body);
+    return;
+  }
   guideBody.replaceChildren(
     el("h3", "Big picture"), items([g.picture].concat(g.concepts)),
     el("h3", "Build"), items(g.build),

@@ -1,33 +1,48 @@
 {
   "draft": true,
   "picture": "This session you build the skeleton of everything that follows. An optimizer creates robots, and a simulator tells it how well each one did.",
-  "concepts": [
+  "parts": [
     {
-      "term": "Robot",
-      "text": "its body, brain and environment determine its behavior."
+      "concept": {
+        "term": "Optimizer",
+        "text": "creates a bunch of robots, and sends each robot in turn to the simulator."
+      },
+      "build": [
+        "Write an optimizer object. For now it only prints ten lines, one for each robot it will later create."
+      ],
+      "questions": [
+        "Imagine the optimizer is run twice. How many lines print?"
+      ]
     },
     {
-      "term": "Optimizer",
-      "text": "creates a bunch of robots, and sends each robot in turn to the simulator."
+      "concept": {
+        "term": "Simulator",
+        "text": "sends back a number that measures the quality of the robot's behavior. In this session the number is random."
+      },
+      "build": [
+        "Add a simulator object. It hands back a number: how well a robot did. For now, a random number.",
+        "The optimizer now asks the simulator for a number ten times, and prints each one, one per line."
+      ],
+      "questions": [
+        "When you ran your program twice, were the ten numbers the same both times?",
+        "Imagine the simulator always hands back 7. What prints?"
+      ]
     },
     {
-      "term": "Simulator",
-      "text": "sends back a number that measures the quality of the robot's behavior. In this session the number is random."
+      "concept": {
+        "term": "Robot",
+        "text": "its body, brain and environment determine its behavior."
+      },
+      "build": [
+        "Add a robot object. The optimizer now creates ten robots and hands each to the simulator.",
+        "No object does another's job. Run it. Ten lines print."
+      ],
+      "questions": [
+        "Imagine the optimizer creates three robots instead of ten. How many lines print?",
+        "Imagine the optimizer hands each robot to the simulator twice. How many numbers does the simulator hand back?",
+        "Imagine the simulator is deleted. Which of the other two objects can no longer do its job?"
+      ]
     }
   ],
-  "build": [
-    "Write three objects: a robot, a simulator, an optimizer.",
-    "The optimizer creates ten robots and hands each to the simulator.",
-    "The simulator hands back a number: how well that robot did. For now, a random number.",
-    "The optimizer prints each number, one per line. No object does another's job.",
-    "Run it. Ten lines print."
-  ],
-  "quizIntro": "The quiz at the start of the next class asks questions like these. Give them to an AI of your choice and have it quiz you with more like them, on your own code.",
-  "questions": [
-    "When you ran your program twice, were the ten numbers the same both times?",
-    "Imagine the optimizer creates three robots instead of ten. How many lines print?",
-    "Imagine the simulator always hands back 7. What prints?",
-    "Imagine the optimizer hands each robot to the simulator twice. How many numbers does the simulator hand back?",
-    "Imagine the simulator is deleted. Which of the other two objects can no longer do its job?"
-  ]
+  "quizIntro": "The quiz at the start of the next class asks questions like these. Give them to an AI of your choice and have it quiz you with more like them, on your own code."
 }
