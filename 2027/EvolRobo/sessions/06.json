@@ -25,14 +25,14 @@
         "text": "some change is made to the robot's body or brain, or its offspring's body or brain, that hopefully improves it."
       },
       "build": [
-        "Give the robot class a way to change its number by a small random amount, up or down, and a way to undo that change.",
-        "The optimizer changes each robot once and gets its new score from the simulator. If the new score is worse, the optimizer has the robot undo the change."
+        "Add a method to the optimizer class called improve. When a robot is passed to this method, the robot's number is often increased by a small random amount, but sometimes decreased by a small amount.",
+        "The optimizer calls improve once on each robot, then gets the robot's new score from the simulator."
       ],
       "run": [
-        "Run the whole program. For each robot, print its score before and after. No score goes down. Commit and push."
+        "Run the whole program. For each robot, print its score before and after. Most scores go up; some go down. Commit and push."
       ],
       "questions": [
-        "Imagine the optimizer never has a robot undo a change. Can a robot's score go down?",
+        "Imagine improve always increased the robot's number. Could any score go down?",
         "Ask your favorite AI to quiz you about your code, and have it force you to change your code to learn each answer. When you're done, reset: `git restore .`"
       ]
     },
@@ -42,10 +42,10 @@
         "text": "the small improvements are repeated in a loop to yield increasingly good robots."
       },
       "build": [
-        "The optimizer repeats the improve step 100 times for every robot."
+        "The optimizer calls improve 100 times on every robot."
       ],
       "run": [
-        "Run the whole program. For each robot, print its score at the start and at the end. Every score has climbed. Commit and push."
+        "Run the whole program. For each robot, print its score at the start and at the end. The scores have climbed. Commit and push."
       ],
       "questions": [
         "When you ran your program, were the ten final scores all the same?",
