@@ -1,6 +1,6 @@
 {
   "draft": true,
-  "picture": "Copilot can teach you, if you teach it how. This session you have it teach you Python classes and objects, and then quiz you on them.",
+  "picture": "Copilot can teach you, if you teach it how. This session you have it teach you Python classes, objects and methods, and then quiz you on them.",
   "parts": [
     {
       "title": "Start a new repo",
@@ -18,7 +18,7 @@
     {
       "title": "Have Copilot teach you",
       "build": [
-        "Ask Copilot to teach you Python classes and objects. Tell it how, in your own words: one small step at a time, a few lines of code at each step, and it waits until you tell it what printed.",
+        "Ask Copilot to teach you Python classes, objects and methods. Tell it how, in your own words: one small step at a time, a few lines of code at each step, and it waits until you tell it what printed.",
         "Type each step into your Python file yourself, and run it. If Copilot drifts into long explanations, tell it to get back to your code.",
         "Have the lesson end at a counter class, written by you. Each counter object holds a count that starts at zero. The class has one method, which adds one to the count.",
         "Below the class, make two counter objects. Add one to the first three times, and to the second once. Print the first count, then the second."
