@@ -22,11 +22,6 @@
     "The optimizer prints each number, one per line. No object does another's job.",
     "Run it. Ten lines print."
   ],
-  "watch": [
-    "Run it twice. Compare the two sets of numbers.",
-    "Make the optimizer create three robots, and run it.",
-    "Comment out the line where the simulator hands back its number, and run it. Then put the line back."
-  ],
   "quizIntro": "The quiz at the start of the next class asks questions like these. Give them to an AI of your choice and have it quiz you with more like them, on your own code.",
   "questions": [
     "When you ran your program twice, were the ten numbers the same both times?",
