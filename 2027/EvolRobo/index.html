@@ -85,6 +85,19 @@ svg { display: block; }
 #guide .id, #guide .draft { font-family: var(--font-num); font-size: 12px; font-weight: 400; color: var(--muted); }
 #guide .draft { margin-left: 6px; }
 #guide .sub { font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+/* A part of a session: a small circle and a name, hanging below the big picture; it folds like a node of the tree. */
+#guide .part { margin-top: 6px; }
+#guide .part:first-of-type { margin-top: 16px; }
+#guide .part > button { display: flex; align-items: center; gap: 10px; font: inherit; font-weight: 500; color: var(--ink); background: none; border: 0; padding: 4px 0; cursor: pointer; }
+#guide .part > button::before { content: ""; box-sizing: border-box; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--ink); }
+#guide .part > button[aria-expanded="true"]::before { background: var(--paper); }
+#guide .part > button:hover { color: var(--accent); }
+#guide .part > button:hover::before { border-color: var(--accent); }
+#guide .part > button[aria-expanded="false"]:hover::before { background: var(--accent); }
+#guide .part > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#guide .part > div { margin: 4px 0 10px 5px; padding: 2px 0 2px 16px; border-left: 1.25px solid var(--rule); }
+#guide .part > div[hidden] { display: none; }
+#guide .part .sub:first-child { margin-top: 0; }
 #guide .note { margin-top: 20px; color: var(--muted); }
 #guide b { font-weight: 500; }
 </style>
@@ -403,6 +416,7 @@ let guideCls = null, guideFrom = null;   // the session whose instructions are o
 // Optional: draft (true shows "Draft" by the heading); grad, a whole entry of the same shape for the CS5060 view.
 // Every item is shown with an identifier, session.item (5.9 is session 5, item 9), counted from its position.
 const guides = new Map();
+const openPart = new Map();   // session -> which of its parts is unfolded in the panel, if any
 async function loadGuide(cls) {
   if (guides.has(cls)) return guides.get(cls);
   try {
@@ -439,13 +453,20 @@ async function renderGuide() {
     // One piece at a time: each part names a piece, then goes build, run, test, quiz.
     const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
     const body = [el("h3", "Big picture"), items([g.picture])];
-    g.parts.forEach(p => {
-      body.push(el("h3", p.concept ? p.concept.term : p.title));
-      const about = p.concept ? p.concept.text : p.text;
-      if (about) body.push(items([cap(about)]));
+    // Each part hangs below as a small circle with its name; it unfolds like a node of the tree, one at a time.
+    g.parts.forEach((p, i) => {
+      const wrap = el("div", null, "part"), btn = el("button", p.concept ? p.concept.term : p.title), inner = el("div");
+      const about = p.concept ? p.concept.text : p.text, open = openPart.get(cls) === i;
+      if (about) inner.append(items([cap(about)]));
       [["build", "Build"], ["run", "Run"], ["test", "Test"], ["questions", "Quiz"]].forEach(([key, label]) => {
-        if (p[key] && p[key].length) body.push(el("p", label, "sub"), items(p[key]));
+        if (p[key] && p[key].length) inner.append(el("p", label, "sub"), items(p[key]));
       });
+      btn.type = "button"; btn.setAttribute("aria-expanded", String(open)); inner.hidden = !open;
+      btn.addEventListener("click", () => {
+        openPart.set(cls, open ? null : i);
+        renderGuide().then(() => { const b = guideBody.querySelectorAll(".part > button")[i]; if (b) b.focus(); });
+      });
+      wrap.append(btn, inner); body.push(wrap);
     });
     if (g.quizIntro) body.push(el("p", g.quizIntro, "note"));
     guideBody.replaceChildren(...body);
