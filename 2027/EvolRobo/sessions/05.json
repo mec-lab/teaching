@@ -27,7 +27,7 @@
     "Make the optimizer create three robots, and run it.",
     "Comment out the line where the simulator hands back its number, and run it. Then put the line back."
   ],
-  "quizIntro": "The quiz at the start of the next class asks questions like these. Some can be reasoned out. Others ask what you saw when you ran your code. Give them to an AI of your choice and have it quiz you with more like them, on your own code.",
+  "quizIntro": "The quiz at the start of the next class asks questions like these. Give them to an AI of your choice and have it quiz you with more like them, on your own code.",
   "questions": [
     "When you ran your program twice, were the ten numbers the same both times?",
     "Imagine the optimizer creates three robots instead of ten. How many lines print?",
