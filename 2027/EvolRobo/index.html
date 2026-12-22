@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evolutionary robotics schedule</title>
-<meta name="claude:search" content="Course map for an evolutionary robotics class in spring 2027. The page opens with a single circle for the course; clicking it unfolds either the segments of the lecture series or the tree of coding sessions, chosen with the links at the top. Clicking an open circle folds everything under it. A fourth link, Schedule, shows a plain schedule table instead: one row per class date, with columns for the coding session, the quiz, the two parts of the lecture and the reading, and rows for the days without class and for exam week. A menu at the top finds any class by its date, in the trees and in the table. A plain expandable tree diagram and timetable, also a syllabus map or schedule tree.">
+<meta name="claude:search" content="Course map for an evolutionary robotics class in spring 2027. The page opens with a single circle for the course; clicking it unfolds either the segments of the lecture series or the tree of coding sessions, chosen with the links at the top. Clicking an open circle folds everything under it. A menu at the top finds any class by its date. A plain expandable tree diagram, also a syllabus map or schedule tree.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap">
 <style>
 /* Layout idea: an empty page holding one tree that grows to the right from a single circle. */
@@ -29,7 +29,6 @@ html, body { height: 100%; margin: 0; }
 body { background: var(--paper); color: var(--ink); font-family: var(--font-body); }
 #stage { height: 100%; overflow: auto; }
 nav { position: fixed; top: 0; left: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 14px 20px; font-size: 14px; background: var(--paper); }
-nav.full { right: 0; }   /* in the schedule view, rows scroll under the whole strip */
 nav a { color: var(--muted); text-decoration: none; padding-bottom: 2px; border-bottom: 1.5px solid transparent; }
 nav a:hover { color: var(--ink); }
 nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
@@ -55,49 +54,23 @@ svg { display: block; }
 .node.branch.closed.found .dot, .node.leaf.found .dot { fill: var(--accent); }
 .node:focus { outline: none; }
 .node:focus-visible .hit { stroke: var(--accent); stroke-width: 2; }
-/* The schedule view: the same page holding one plain table instead of the tree. */
-svg[hidden], table[hidden] { display: none; }
-table { border-collapse: collapse; margin: 62px 20px 40px; min-width: 860px; font-size: 15px; text-align: left; }
-th, td { padding: 11px 28px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; overflow-wrap: break-word; }
-th:last-child, td:last-child { padding-right: 0; }
-th { font-weight: 500; }
-td.num, td.date { font-family: var(--font-num); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
-table .when, table .sub { display: block; color: var(--muted); }
-table .when { font-family: var(--font-num); font-size: 12px; font-weight: 400; margin-top: 2px; white-space: nowrap; }
-td.none, tr.off td { color: var(--muted); }
-table a { color: var(--accent); }
-table a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-tr.found td, tr.found .sub { color: var(--accent); }
 </style>
 </head>
 <body>
 <nav aria-label="View">
-  <a href="#schedule" id="nav-schedule">Schedule</a>
   <a href="#lectures" id="nav-lectures">Lectures</a>
   <a href="#coding" id="nav-coding">Coding (CS3060)</a>
   <a href="#coding-grad" id="nav-coding-grad">Coding (CS5060)</a>
   <select id="goto-date" aria-label="Find a date"><option value="">Find a date</option></select>
 </nav>
-<div id="stage"><svg id="svg" role="tree" aria-label="Evolutionary robotics, spring 2027"><g id="links"></g><g id="nodes"></g></svg>
-<table id="schedule-table" aria-label="Schedule, spring 2027" hidden>
-  <thead><tr>
-    <th scope="col"><span class="when">&nbsp;</span></th>
-    <th scope="col">Date</th>
-    <th scope="col">Coding<span class="when">8:30–9:00</span></th>
-    <th scope="col">Quiz<span class="when">9:00–9:15</span></th>
-    <th scope="col">Lecture, Part 1<span class="when">9:15–9:45</span></th>
-    <th scope="col">Lecture, Part 2<span class="when">at home</span></th>
-    <th scope="col">Reading<span class="when">at home</span></th>
-  </tr></thead>
-  <tbody id="rows"></tbody>
-</table></div>
+<div id="stage"><svg id="svg" role="tree" aria-label="Evolutionary robotics, spring 2027"><g id="links"></g><g id="nodes"></g></svg></div>
 
 <script>
 // ---------------------------------------------------------------------------
 // Course data. Edit here.
 // ---------------------------------------------------------------------------
 // One entry per class: number, date, lecture, and the coding session that day
-// (grad: the CS5060 name where it differs). Optional, for the schedule table:
+// (grad: the CS5060 name where it differs). Optional, not shown yet:
 // video (URL of the lecture's second part), reading (text), readingUrl (its link).
 const CLASSES = [
   { n: 1,  date: "2027-01-19", lecture: "Course logistics; why robots?", coding: "Tracking your progress on github" },
@@ -158,15 +131,6 @@ const PARENT = { 6: 5, 7: 5, 25: 5, 8: 6, 24: 6, 9: 7, 10: 7, 11: 8, 12: 8, 13: 
                  16: 10, 17: 10, 18: 16, 19: 16, 20: 16, 21: 16, 22: 17, 23: 17, 26: 25, 27: 25, 28: 25, 29: 25 };
 const CODING_ORDER = [1, 2, 3, 4, 5, 6, 8, 11, 12, 13, 14, 15, 24, 7, 9, 10, 16, 18, 19, 20, 21, 17, 22, 23, 25, 26, 27, 28, 29];
 
-// Rows of the schedule table that are not classes, placed by date.
-// (showDate: false leaves the date column empty.)
-const OTHER_DAYS = [
-  { date: "2027-03-02", note: "No class: Town Meeting Day" },
-  { date: "2027-03-09", note: "No class: spring recess" },
-  { date: "2027-03-11", note: "No class: spring recess" },
-  { date: "2027-05-10", note: "Exam week, May 10–14: final project presentations", showDate: false },
-];
-
 // ---------------------------------------------------------------------------
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -217,7 +181,6 @@ const ROOTS = {
   "coding-grad": build(codingSpec(), null, 0, true),
 };
 let root = ROOTS["lectures"];
-let view = "lectures";   // "schedule" or a key of ROOTS
 
 // ---- drawing --------------------------------------------------------------
 const NS = "http://www.w3.org/2000/svg";
@@ -258,7 +221,6 @@ function toggle(node) {
 }
 
 function update(animate) {
-  if (view === "schedule") { placeTable(); return; }
   // 1. which nodes are visible, and make any that are new
   const vis = [];
   (function walk(n) { vis.push(n); if (n.open) n.children.forEach(walk); })(root);
@@ -333,49 +295,8 @@ function update(animate) {
   })(t0);
 }
 
-// ---- schedule table -------------------------------------------------------
-const table = document.getElementById("schedule-table"), tbody = document.getElementById("rows");
-const rowOf = new Map();   // class number -> its row
-function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-function linked(text, url) { const a = el("a", "", text); a.href = url; return a; }
-CLASSES.map(c => ({ date: c.date, cls: c })).concat(OTHER_DAYS)
-  .sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0)
-  .forEach(r => {
-    const tr = el("tr"), c = r.cls;
-    if (!c) {
-      tr.className = "off";
-      const note = el("td", "", r.note); note.colSpan = 5;
-      tr.append(el("td", "num"), el("td", "date", r.showDate === false ? "" : day(r.date)), note);
-    } else {
-      const coding = el("td", "", c.coding);
-      if (c.grad) coding.append(el("span", "sub", "CS5060: " + c.grad));
-      const quiz = el("td", "", "Coding " + c.n + (c.n > 1 ? ", Lecture " + (c.n - 1) : ""));
-      const video = c.video ? el("td") : el("td", "none", "to be posted");
-      if (c.video) video.append(linked("Video", c.video));
-      const reading = c.reading ? el("td", "", c.readingUrl ? "" : c.reading) : el("td", "none", "to be posted");
-      if (c.reading && c.readingUrl) reading.append(linked(c.reading, c.readingUrl));
-      tr.append(el("td", "num", String(c.n)), el("td", "date", day(c.date)), coding, quiz, el("td", "", c.lecture), video, reading);
-      rowOf.set(c.n, tr);
-    }
-    tbody.append(tr);
-  });
-// The table starts below the nav, however many lines the nav wraps to.
-function placeTable() { table.style.marginTop = (topPad() - 14) + "px"; }
-// Mark the found class's row and, if asked, bring it into view.
-function markRow(scroll) {
-  rowOf.forEach((tr, n) => {
-    tr.classList.toggle("found", n === found);
-    if (n === found) tr.setAttribute("aria-current", "true"); else tr.removeAttribute("aria-current");
-  });
-  const tr = rowOf.get(found);
-  if (!scroll || !tr) return;
-  const r = tr.getBoundingClientRect(), top = r.top - stage.getBoundingClientRect().top + stage.scrollTop, H = stage.clientHeight;
-  const t = top - topPad(), b = top + r.height + PAD;
-  if (t < stage.scrollTop || b > stage.scrollTop + H) stage.scrollTop = Math.min(t, (t + b - H) / 2);
-}
-
 // ---- find by date ---------------------------------------------------------
-let found = null;   // class number of the node (or table row) marked as found, if any
+let found = null;   // class number of the node marked as found, if any
 function findNode(n, cls) {
   if (n.cls === cls) return n;
   for (const c of n.children) { const f = findNode(c, cls); if (f) return f; }
@@ -383,7 +304,6 @@ function findNode(n, cls) {
 }
 // Open the path to a class in the current view, mark it, and bring it into view.
 function reveal(cls, animate) {
-  if (view === "schedule") { found = cls; markRow(true); return; }
   const node = findNode(root, cls);
   for (let p = node.parent; p; p = p.parent) p.open = true;
   found = cls;
@@ -402,19 +322,14 @@ gotoDate.addEventListener("change", () => {
 });
 
 function route() {
-  const h = location.hash.slice(1);
-  view = h === "schedule" || ROOTS[h] ? h : "lectures";
+  const h = location.hash.slice(1), view = ROOTS[h] ? h : "lectures";
   cancelAnimationFrame(update.frame);
   shown.clear(); gNodes.replaceChildren(); gLinks.replaceChildren();
-  ["schedule"].concat(Object.keys(ROOTS)).forEach(v => {
+  root = ROOTS[view];
+  Object.keys(ROOTS).forEach(v => {
     const a = document.getElementById("nav-" + v);
     if (v === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
-  svg.toggleAttribute("hidden", view === "schedule");
-  table.toggleAttribute("hidden", view !== "schedule");
-  nav.classList.toggle("full", view === "schedule");
-  if (view === "schedule") { stage.scrollTop = stage.scrollLeft = 0; placeTable(); markRow(true); return; }
-  root = ROOTS[view];
   if (found === null) update(false); else reveal(found, false);   // keep the found class found in the new view
 }
 addEventListener("hashchange", route);
