@@ -13,11 +13,9 @@
       "run": [
         "Run the optimizer on its own. Ten lines print."
       ],
-      "test": [
-        "Add a test to your test harness: the optimizer prints exactly ten lines."
-      ],
       "questions": [
-        "Imagine the optimizer is run twice. How many lines print?"
+        "Imagine the optimizer is run twice. How many lines print?",
+        "Which check in a test harness would catch an optimizer that prints nine lines?"
       ]
     },
     {
@@ -30,9 +28,6 @@
       ],
       "run": [
         "Run the simulator on its own: ask it for a number twice, and print both."
-      ],
-      "test": [
-        "Add a test: the simulator hands back a number every time it is asked."
       ],
       "questions": [
         "When you asked the simulator for a number twice, were the two numbers the same?"
@@ -49,9 +44,6 @@
       "run": [
         "Create one robot on its own. Nothing prints."
       ],
-      "test": [
-        "Add a test: a robot can be created."
-      ],
       "questions": [
         "Imagine creating ten robots, and nothing else. What prints?"
       ]
@@ -63,9 +55,6 @@
       ],
       "run": [
         "Run the whole program. Ten lines print."
-      ],
-      "test": [
-        "Add a system test: the whole program prints exactly ten numbers. Your three earlier tests still pass."
       ],
       "questions": [
         "Imagine the optimizer creates three robots instead of ten. How many lines print?",

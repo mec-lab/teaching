@@ -450,7 +450,7 @@ async function renderGuide() {
   };
   if (g.draft) guideTitle.append(" ", el("span", "Draft", "draft"));
   if (g.parts) {
-    // One piece at a time: each part names a piece, then goes build, run, test, quiz.
+    // One piece at a time: each part names a piece, then goes build, run, quiz (a test list is shown too if a file has one).
     const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
     const body = [el("h3", "Big picture"), items([g.picture])];
     // Each part hangs below as a small circle with its name; it unfolds like a node of the tree, one at a time.
