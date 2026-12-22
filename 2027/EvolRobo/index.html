@@ -65,6 +65,8 @@ svg { display: block; }
 .node.unlocked .name:hover { fill: var(--accent); }
 .node .name:focus { outline: none; }
 .node .ring { fill: none; pointer-events: none; }
+.node.unlocked .ring { fill: transparent; pointer-events: all; cursor: pointer; }
+.node.unlocked:has(.ring:hover) .name { fill: var(--accent); }
 .node .name:focus-visible + .ring { stroke: var(--accent); stroke-width: 2; }
 /* The instructions panel. */
 #guide { position: fixed; top: 0; right: 0; bottom: 0; z-index: 1; box-sizing: border-box; width: min(460px, 100%); overflow: auto;
@@ -241,7 +243,8 @@ function make(node) {
   ring.setAttribute("width", name.getComputedTextLength() + 8);
   if (node.session) {
     // Once the session is unlocked its name opens the instructions; the circle still folds and unfolds.
-    name.addEventListener("click", e => { if (openable(node.cls)) { e.stopPropagation(); openGuide(node.cls, name); } });
+    // The whole box around the name is the target (the ring sits over the name), so a click between or under the letters counts too.
+    [name, ring].forEach(t => t.addEventListener("click", e => { if (openable(node.cls)) { e.stopPropagation(); openGuide(node.cls, name); } }));
     name.addEventListener("keydown", e => {
       if ((e.key === "Enter" || e.key === " ") && openable(node.cls)) { e.preventDefault(); e.stopPropagation(); openGuide(node.cls, name); }
     });
