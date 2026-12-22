@@ -31,6 +31,20 @@
       ]
     },
     {
+      "title": "Go back to a tag",
+      "build": [
+        "Go back to the end of session 1: `git restore --source session-1 .` This puts every file back as it was at that tag. Do not commit."
+      ],
+      "run": [
+        "Look at your files. Your program is gone: it did not exist at the end of session 1.",
+        "Reset: `git restore .` Look at your files again. Your program is back."
+      ],
+      "questions": [
+        "When you went back to `session-1`, what happened to your program?",
+        "Imagine it is session 9, and you go back to `session-7`. Which sessions' work is missing from your files?"
+      ]
+    },
+    {
       "title": "Push a bug",
       "build": [
         "Put a bug in the program on purpose: change the loop so it stops one number too soon. Change nothing else."
