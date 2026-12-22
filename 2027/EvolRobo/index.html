@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolutionary robotics schedule</title>
+<meta name="claude:search" content="Course map for an evolutionary robotics class in spring 2027. The page opens with a single circle for the course; clicking it unfolds the segments of the lecture series with their date spans, and clicking a segment unfolds its lectures. Clicking an open circle folds everything under it. A plain expandable tree diagram, also a syllabus map or schedule tree.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+/* Layout idea: an empty page holding one tree that grows to the right from a single circle. */
+:root {
+  --paper: #ffffff;
+  --ink: #16191d;
+  --muted: #5f6770;
+  --rule: #c9ced4;
+  --accent: #1d4f91;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14171a; --ink: #e8eaed; --muted: #9aa3ad; --rule: #454c54; --accent: #8ab4ee; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #14171a; --ink: #e8eaed; --muted: #9aa3ad; --rule: #454c54; --accent: #8ab4ee; color-scheme: dark;
+}
+html, body { height: 100%; margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); }
+#stage { height: 100%; overflow: auto; }
+svg { display: block; }
+.link { fill: none; stroke: var(--rule); stroke-width: 1.25; }
+.node .dot { stroke: var(--ink); stroke-width: 1.5; fill: var(--paper); }
+.node.closed .dot { fill: var(--ink); }
+.node.leaf .dot { stroke: none; fill: var(--muted); }
+.node .name { font-size: 15px; fill: var(--ink); }
+.node.root .name { font-size: 17px; font-weight: 500; }
+.node .when { font-family: var(--font-num); font-size: 12px; fill: var(--muted); }
+.node .hit { fill: transparent; }
+.node.branch { cursor: pointer; }
+.node.branch:hover .name { fill: var(--accent); }
+.node.branch:hover .dot { stroke: var(--accent); }
+.node.branch.closed:hover .dot { fill: var(--accent); }
+.node:focus { outline: none; }
+.node:focus-visible .hit { stroke: var(--accent); stroke-width: 2; }
+</style>
+</head>
+<body>
+<div id="stage"><svg id="svg" role="tree" aria-label="Evolutionary robotics, spring 2027"><g id="links"></g><g id="nodes"></g></svg></div>
+
+<script>
+// ---------------------------------------------------------------------------
+// Course data. Edit here.
+// ---------------------------------------------------------------------------
+// One entry per class: number, date, lecture, and the coding session that day
+// (grad: the CS5060 name where it differs).
+const CLASSES = [
+  { n: 1,  date: "2027-01-19", lecture: "Course logistics; why robots?", coding: "Tracking your progress on github" },
+  { n: 2,  date: "2027-01-21", lecture: "A short history of AI", coding: "Building on your prior work" },
+  { n: 3,  date: "2027-01-26", lecture: "Embodied cognition", coding: "Teaching Copilot to teach you" },
+  { n: 4,  date: "2027-01-28", lecture: "Evolutionary algorithms", coding: "Test harnesses" },
+  { n: 5,  date: "2027-02-02", lecture: "Gradient descent", coding: "Optimize simulated robots" },
+  { n: 6,  date: "2027-02-04", lecture: "Physical simulation", coding: "Optimizers" },
+  { n: 7,  date: "2027-02-09", lecture: "Artificial neural networks", coding: "Simulated robots" },
+  { n: 8,  date: "2027-02-11", lecture: "The first years of evolutionary robotics", coding: "Hill Climber", grad: "Gradient descent" },
+  { n: 9,  date: "2027-02-16", lecture: "CTRNNs", coding: "Simulation (pybullet)", grad: "Simulation (diff-taichi)" },
+  { n: 10, date: "2027-02-18", lecture: "Minimal cognition, part I", coding: "Robot" },
+  { n: 11, date: "2027-02-23", lecture: "Minimal cognition, part II", coding: "Genotype", grad: "Parameterization" },
+  { n: 12, date: "2027-02-25", lecture: "Active categorical perception", coding: "Phenotype", grad: "Forward pass" },
+  { n: 13, date: "2027-03-04", lecture: "Legged locomotion", coding: "Fitness", grad: "Loss" },
+  { n: 14, date: "2027-03-16", lecture: "Bipedal locomotion", coding: "Selection", grad: "Back propagation" },
+  { n: 15, date: "2027-03-18", lecture: "NEAT", coding: "Reproduction", grad: "Parameter updating" },
+  { n: 16, date: "2027-03-23", lecture: "HyperNEAT", coding: "Body" },
+  { n: 17, date: "2027-03-25", lecture: "The GOLEM project", coding: "Brain" },
+  { n: 18, date: "2027-03-30", lecture: "Resilient machines", coding: "Parts", grad: "Masses" },
+  { n: 19, date: "2027-04-01", lecture: "Transferability", coding: "Joints", grad: "Springs" },
+  { n: 20, date: "2027-04-06", lecture: "Self-replicating robots", coding: "Sensors" },
+  { n: 21, date: "2027-04-08", lecture: "Swarm robotics", coding: "Motors" },
+  { n: 22, date: "2027-04-13", lecture: "The evolution of communication", coding: "Neurons" },
+  { n: 23, date: "2027-04-15", lecture: "Rigid robots", coding: "Synapses" },
+  { n: 24, date: "2027-04-20", lecture: "Final projects", coding: "Parallel Hill Climber", grad: "Parallel gradient descent" },
+  { n: 25, date: "2027-04-22", lecture: "Soft robots", coding: "Final project" },
+  { n: 26, date: "2027-04-27", lecture: "Differentiable robots", coding: "Developing your idea" },
+  { n: 27, date: "2027-04-29", lecture: "Meta-robots", coding: "A/B Testing" },
+  { n: 28, date: "2027-05-04", lecture: "Biological robots (xenobots)", coding: "Data collection" },
+  { n: 29, date: "2027-05-06", lecture: "Self-reproducing xenobots", coding: "Data analysis" },
+];
+
+// The tree. A branch is { name, children }. A number stands for that class's lecture.
+// Date spans are worked out from the classes under each branch.
+const COURSE = {
+  name: "Evolutionary robotics",
+  when: "Spring 2027",
+  children: [
+    { name: "Introduction", children: [1, 2, 3] },
+    { name: "Tools of the trade", children: [4, 5, 6, 7] },
+    { name: "History", children: [8, 9, 10, 11, 12] },
+    { name: "Locomotion", children: [13, 14] },
+    { name: "Challenges", children: [
+      { name: "Encodings", children: [15, 16] },
+      { name: "The reality gap", children: [17, 18, 19] },
+      { name: "Scalability", children: [20] },
+      { name: "Collective robotics", children: [21, 22] },
+    ] },
+    { name: "Evolving bodies and brains", children: [23, 24, 25, 26, 27, 28, 29] },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+function toDate(s) { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
+function day(s) { const d = toDate(s); return DAYS[d.getDay()] + " " + MONTHS[d.getMonth()] + " " + d.getDate(); }
+function span(a, b) {
+  const x = toDate(a), y = toDate(b);
+  if (a === b) return MONTHS[x.getMonth()] + " " + x.getDate();
+  return MONTHS[x.getMonth()] + " " + x.getDate() + " – " +
+    (x.getMonth() === y.getMonth() ? "" : MONTHS[y.getMonth()] + " ") + y.getDate();
+}
+
+// Build the node objects.
+const byN = new Map(CLASSES.map(c => [c.n, c]));
+let nextId = 0;
+function build(spec, parent, depth) {
+  const node = { id: "n" + nextId++, parent, depth, open: false, children: [] };
+  if (typeof spec === "number") {
+    const c = byN.get(spec);
+    node.name = c.lecture; node.when = day(c.date); node.first = node.last = c.date;
+  } else {
+    node.name = spec.name;
+    node.children = spec.children.map(s => build(s, node, depth + 1));
+    node.first = node.children[0].first;
+    node.last = node.children[node.children.length - 1].last;
+    node.when = spec.when || span(node.first, node.last);
+  }
+  return node;
+}
+const root = build(COURSE, null, 0);
+
+// ---- drawing --------------------------------------------------------------
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("svg"), gLinks = document.getElementById("links"), gNodes = document.getElementById("nodes");
+const stage = document.getElementById("stage");
+const ROW = 46, GAP = 64, PAD = 40, TEXT = 16;
+const shown = new Map();   // id -> { node, g, link, x, y, a, fx, fy, fa, tx, ty, ta, dying, w }
+function s(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+function radius(node) { return node.children.length ? (node.depth === 0 ? 10 : 7) : 3.5; }
+
+function make(node) {
+  const branch = node.children.length > 0;
+  const g = s("g", { class: "node " + (node.depth === 0 ? "root " : "") + (branch ? "branch" : "leaf"), role: "treeitem" });
+  const hit = s("rect", { class: "hit", rx: 4 });
+  const dot = s("circle", { class: "dot", r: radius(node) });
+  const name = s("text", { class: "name", x: TEXT, y: -3 }); name.textContent = node.name;
+  const when = s("text", { class: "when", x: TEXT, y: 14 }); when.textContent = node.when;
+  g.append(hit, dot, name, when);
+  gNodes.append(g);
+  const w = TEXT + Math.max(name.getComputedTextLength(), when.getComputedTextLength());
+  hit.setAttribute("x", -14); hit.setAttribute("y", -20); hit.setAttribute("width", w + 22); hit.setAttribute("height", 40);
+  if (branch) {
+    g.setAttribute("tabindex", "0");
+    g.addEventListener("click", () => toggle(node));
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(node); } });
+  }
+  const link = node.parent ? s("path", { class: "link" }) : null;
+  if (link) gLinks.append(link);
+  return { node, g, link, w };
+}
+
+function foldAll(node) { node.open = false; node.children.forEach(foldAll); }
+function toggle(node) {
+  if (node.open) foldAll(node); else node.open = true;
+  update(true);
+}
+
+function update(animate) {
+  // 1. which nodes are visible, and make any that are new
+  const vis = [];
+  (function walk(n) { vis.push(n); if (n.open) n.children.forEach(walk); })(root);
+  const visIds = new Set(vis.map(n => n.id));
+  vis.forEach(n => {
+    if (!shown.has(n.id)) {
+      const p = n.parent && shown.get(n.parent.id);
+      shown.set(n.id, Object.assign(make(n), { x: p ? p.x : 0, y: p ? p.y : 0, a: p ? 0 : 1 }));
+    }
+    shown.get(n.id).dying = false;
+  });
+
+  // 2. column positions: each column starts after the widest label in the column before it
+  const colW = [];
+  vis.forEach(n => { colW[n.depth] = Math.max(colW[n.depth] || 0, shown.get(n.id).w); });
+  const colX = [0];
+  for (let d = 1; d < colW.length; d++) colX[d] = colX[d - 1] + colW[d - 1] + GAP;
+  const contentW = colX[colW.length - 1] + colW[colW.length - 1];
+
+  // 3. rows: leaves of the visible tree take one row each; a parent sits midway between its first and last child
+  let row = 0;
+  const yOf = new Map();
+  (function place(n) {
+    if (n.open && n.children.length) {
+      n.children.forEach(place);
+      yOf.set(n.id, (yOf.get(n.children[0].id) + yOf.get(n.children[n.children.length - 1].id)) / 2);
+    } else yOf.set(n.id, row++ * ROW);
+  })(root);
+  const contentH = (row - 1) * ROW;
+
+  // 4. centre the tree in the window when it fits
+  const W = stage.clientWidth, H = stage.clientHeight;
+  const ox = Math.max(PAD, (W - contentW) / 2), oy = Math.max(PAD + 10, (H - contentH) / 2);
+  svg.setAttribute("width", Math.max(W, contentW + 2 * PAD));
+  svg.setAttribute("height", Math.max(H, contentH + 2 * PAD + 20));
+
+  // 5. targets
+  shown.forEach((v, id) => {
+    v.fx = v.x; v.fy = v.y; v.fa = v.a;
+    if (visIds.has(id)) { v.tx = ox + colX[v.node.depth]; v.ty = oy + yOf.get(id); v.ta = 1; }
+    else {
+      let anc = v.node.parent;
+      while (!visIds.has(anc.id)) anc = anc.parent;
+      v.tx = ox + colX[anc.depth]; v.ty = oy + yOf.get(anc.id); v.ta = 0; v.dying = true;
+    }
+    const n = v.node;
+    v.g.classList.toggle("closed", n.children.length > 0 && !n.open);
+    if (n.children.length) v.g.setAttribute("aria-expanded", String(n.open));
+  });
+
+  // 6. move
+  const still = !animate || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const T = still ? 0 : 260, t0 = performance.now();
+  cancelAnimationFrame(update.frame);
+  (function frame(now) {
+    const k = T ? Math.min(1, (now - t0) / T) : 1, e = 1 - Math.pow(1 - k, 3);
+    shown.forEach(v => { v.x = v.fx + (v.tx - v.fx) * e; v.y = v.fy + (v.ty - v.fy) * e; v.a = v.fa + (v.ta - v.fa) * e; });
+    shown.forEach(v => {
+      v.g.setAttribute("transform", "translate(" + v.x + "," + v.y + ")");
+      v.g.setAttribute("opacity", v.a);
+      if (v.link) {
+        const p = shown.get(v.node.parent.id);
+        const x1 = p.x + p.w + 10, y1 = p.y, x2 = v.x - radius(v.node) - 4, y2 = v.y, m = (x1 + x2) / 2;
+        v.link.setAttribute("d", "M" + x1 + "," + y1 + "C" + m + "," + y1 + " " + m + "," + y2 + " " + x2 + "," + y2);
+        v.link.setAttribute("opacity", v.a);
+      }
+    });
+    if (k < 1) update.frame = requestAnimationFrame(frame);
+    else shown.forEach((v, id) => { if (v.dying) { v.g.remove(); if (v.link) v.link.remove(); shown.delete(id); } });
+  })(t0);
+}
+
+update(false);
+addEventListener("resize", () => update(false));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
+  // labels were measured before the web font arrived: measure again
+  shown.forEach(v => {
+    const t = v.g.querySelectorAll("text");
+    v.w = TEXT + Math.max(t[0].getComputedTextLength(), t[1].getComputedTextLength());
+    v.g.querySelector(".hit").setAttribute("width", v.w + 22);
+  });
+  update(false);
+});
+</script>
+</body>
+</html>
