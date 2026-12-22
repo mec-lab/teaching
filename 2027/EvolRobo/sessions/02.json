@@ -51,7 +51,8 @@
       ],
       "run": [
         "Run the program. Count the lines that print. Look at your repo on GitHub: the bug is gone there too.",
-        "Look at the repo's list of commits on GitHub. Find the commit that holds the bug."
+        "Look at the repo's list of commits on GitHub. Find the commit that holds the bug.",
+        "Tag your last commit `session-2`, and push the tag."
       ],
       "questions": [
         "When you ran the program after reverting, how many lines printed?",

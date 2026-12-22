@@ -56,7 +56,7 @@
         "The optimizer creates ten robots, hands each to the simulator, and prints the number the simulator hands back, one per line. No class does another's job."
       ],
       "run": [
-        "Run the whole program. Ten lines print. Commit and push."
+        "Run the whole program. Ten lines print. Commit and push. Tag your last commit `session-5`, and push the tag."
       ],
       "questions": [
         "Imagine the optimizer creates three robots instead of ten. How many lines print?",

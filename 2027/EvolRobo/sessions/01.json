@@ -61,6 +61,19 @@
         "When you reverted and pushed, did the number of commits GitHub lists go up, go down, or stay the same?",
         "Imagine you now revert the revert, and push. Which sentence does the file on GitHub hold?"
       ]
+    },
+    {
+      "title": "Tag the end of the session",
+      "build": [
+        "Tag your last commit `session-1`, and push the tag. A tag is a name for one commit. You will tag the end of every session, so you can always find the code you had then."
+      ],
+      "run": [
+        "Look at the repo's list of tags on GitHub. `session-1` is there. Open it: the file holds your first sentence."
+      ],
+      "questions": [
+        "When you opened the tag `session-1` on GitHub, which sentence did the file hold?",
+        "Imagine you now change the sentence, commit and push, but add no tag. Which sentence does `session-1` hold?"
+      ]
     }
   ],
   "quizIntro": "The quiz at the start of the next class asks questions like these."

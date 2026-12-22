@@ -29,7 +29,8 @@
         "If Copilot asks a question you can answer without touching your code, tell it to ask another."
       ],
       "run": [
-        "Do not commit your quiz changes. Reset, as you did in session 2: `git restore .` Run the program. The same three numbers print as before the quiz."
+        "Do not commit your quiz changes. Reset, as you did in session 2: `git restore .` Run the program. The same three numbers print as before the quiz.",
+        "Tag your last commit `session-3`, and push the tag."
       ],
       "questions": [
         "Imagine Copilot asks what prints if the method adds two to the count instead of one. What three numbers print?",

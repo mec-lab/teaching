@@ -45,7 +45,7 @@
         "Add a loop to the optimizer class that calls improve several times on each robot. Print the results as they occur."
       ],
       "run": [
-        "Run the whole program. Watch each robot's score change as the loop runs. Commit and push."
+        "Run the whole program. Watch each robot's score change as the loop runs. Commit and push. Tag your last commit `session-6`, and push the tag."
       ],
       "questions": [
         "Imagine the loop never calls improve. What do the printed scores look like?",
