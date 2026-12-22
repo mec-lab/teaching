@@ -100,6 +100,7 @@ svg { display: block; }
 #guide .part .sub:first-child { margin-top: 0; }
 #guide .note { margin-top: 20px; color: var(--muted); }
 #guide b { font-weight: 500; }
+#guide code { font-family: var(--font-num); font-size: 13px; }
 </style>
 </head>
 <body>
@@ -437,12 +438,14 @@ async function renderGuide() {
   if (file === false) { guideBody.replaceChildren(el("p", "These instructions could not be loaded. Try again in a moment.")); return; }
   const g = file && (view === "coding-grad" && file.grad || file);
   if (!g) { guideBody.replaceChildren(el("p", "Instructions for this session are not posted yet.")); return; }
+  // Text between backticks is shown as something to type.
+  const rich = text => text.split("`").map((t, n) => n % 2 ? el("code", t) : t);
   let k = 0;   // items are numbered in one run through the whole panel
   const items = list => {
     const l = el("ol");
     list.forEach(i => {
       const li = el("li"), body = el("span");
-      if (typeof i === "string") body.textContent = i; else body.append(el("b", i.term), ": " + i.text);
+      if (typeof i === "string") body.append(...rich(i)); else body.append(el("b", i.term), ": " + i.text);
       li.append(el("span", c.n + "." + ++k, "id"), body);
       l.append(li);
     });

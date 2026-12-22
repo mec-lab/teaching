@@ -11,11 +11,11 @@
         "Write an optimizer object in GitHub Codespaces. For now it only prints ten lines, one for each robot it will later create."
       ],
       "run": [
-        "Run the optimizer on its own. Ten lines print."
+        "Run the optimizer on its own. Ten lines print. Commit and push."
       ],
       "questions": [
         "Imagine the optimizer is run twice. How many lines print?",
-        "Ask your favorite AI to quiz you about your code."
+        "Ask your favorite AI to quiz you about your code. When you're done, reset: `git restore .`"
       ]
     },
     {
@@ -27,11 +27,11 @@
         "Write a simulator object. It hands back a number: how well a robot did. For now, a random number."
       ],
       "run": [
-        "Run the simulator on its own: ask it for a number twice, and print both."
+        "Run the simulator on its own: ask it for a number twice, and print both. Commit and push."
       ],
       "questions": [
         "When you asked the simulator for a number twice, were the two numbers the same?",
-        "Ask your favorite AI to quiz you about your code, and have it force you to change your code to learn each answer."
+        "Ask your favorite AI to quiz you about your code, and have it force you to change your code to learn each answer. When you're done, reset: `git restore .`"
       ]
     },
     {
@@ -43,11 +43,11 @@
         "Write a robot object. For now it is empty."
       ],
       "run": [
-        "Create one robot on its own. Nothing prints."
+        "Create one robot on its own. Nothing prints. Commit and push."
       ],
       "questions": [
         "Imagine creating ten robots, and nothing else. What prints?",
-        "Ask your favorite AI to quiz you about your code, and have it make you predict before you run anything."
+        "Ask your favorite AI to quiz you about your code, and have it make you predict before you run anything. When you're done, reset: `git restore .`"
       ]
     },
     {
@@ -56,13 +56,13 @@
         "The optimizer creates ten robots, hands each to the simulator, and prints the number the simulator hands back, one per line. No object does another's job."
       ],
       "run": [
-        "Run the whole program. Ten lines print."
+        "Run the whole program. Ten lines print. Commit and push."
       ],
       "questions": [
         "Imagine the optimizer creates three robots instead of ten. How many lines print?",
         "Imagine the optimizer hands each robot to the simulator twice. How many numbers does the simulator hand back?",
         "Imagine the simulator is deleted. Which of the other two objects can no longer do its job?",
-        "Ask your favorite AI to make you think about how to uncouple your three objects, then couple them again."
+        "Ask your favorite AI to make you think about how to uncouple your three objects, then couple them again. When you're done, reset: `git restore .`"
       ]
     }
   ],

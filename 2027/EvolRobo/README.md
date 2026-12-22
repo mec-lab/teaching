@@ -15,6 +15,7 @@ A session file holds: `draft`, `picture`, `parts` and `quizIntro`. Each part is 
 the program: a `concept` (`term`, `text`) or a `title`, then the lists `build`, `run`
 and `questions` (shown as Quiz), in that order. Optional `grad`: a whole entry of the same shape,
 shown in the CS5060 view.
+Text between backticks in an item is shown as something to type.
 Items are numbered automatically as session.item (5.9 is session 5, item 9).
 
 Instructions open from a session's name once its class has ended (9:45 am Eastern).
