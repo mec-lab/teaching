@@ -83,12 +83,12 @@
         "The simulator no longer prints the cube's height. Change nothing in the optimizer or the robot."
       ],
       "run": [
-        "Run the whole program. Lines print as they did in session 8, with larger fitnesses: each is now the robot's behavior after 1000 time steps. Commit and push. Tag your last commit `session-9`, and push the tag."
+        "Run the whole program. One line prints, as in session 8, with larger fitnesses: each is now the robot's behavior after 1000 time steps. Commit and push. Tag your last commit `session-9`, and push the tag."
       ],
       "questions": [
-        "Imagine the cube is taken out of the world. Does any robot's fitness change?",
+        "Imagine the cube is taken out of the world. Does the parent's fitness or the child's fitness change?",
         "Imagine the simulator goes back to ten time steps. Has the cube reached the floor by the last time step?",
-        "Imagine the simulator created one world and used it for every robot, instead of a new world each time. Does the cube fall for the second robot?",
+        "Imagine the simulator created one world and used it for both the parent and the child, instead of a new world each time. Does the cube fall while the second of the two is in the simulator?",
         "Ask your favorite AI to make you think about how to uncouple the simulator from MuJoCo, then couple them again. When you're done, reset: `git restore .`"
       ]
     }

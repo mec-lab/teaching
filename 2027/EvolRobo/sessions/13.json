@@ -22,11 +22,11 @@
         "Now only the robot class says which phenotype is the fitness."
       ],
       "run": [
-        "Run the whole program. Lines print as they did in session 12. Each robot's fitness is still the same number as its `distanceTravelled`. Commit and push."
+        "Run the whole program. It prints as it did in session 12. Each robot's fitness is still the same number as its `distanceTravelled`. Commit and push."
       ],
       "questions": [
         "Imagine you want a different phenotype to be the fitness. How many of your three classes do you have to change?",
-        "Imagine `Get_Fitness` always returns 7. What do the parent's fitness and the child's fitness look like on every line?",
+        "Imagine `Get_Fitness` always returns 7. What do the parent's fitness and the child's fitness look like?",
         "Ask your favorite AI to quiz you about your code, and have it force you to change your code to learn each answer. When you're done, reset: `git restore .`"
       ]
     },
@@ -36,12 +36,12 @@
         "Change `Get_Fitness` so it returns `timeInTheAir`. Change nothing else. Do not commit."
       ],
       "run": [
-        "Run the whole program. Each robot's fitness is now the same number as its `timeInTheAir`. Some children now have exactly the same fitness as their parent. Look at which gene `improve` changed in those children.",
+        "Run the whole program ten times. Each robot's fitness is now the same number as its `timeInTheAir`. On some runs the child has exactly the same fitness as its parent. On those runs, look at which gene `improve` changed.",
         "Reset: `git restore .` Run the whole program again. Each robot's fitness is the same number as its `distanceTravelled` again. Tag your last commit `session-13`, and push the tag."
       ],
       "questions": [
-        "When `Get_Fitness` returned `timeInTheAir`, some children had exactly their parent's fitness. Which kind of gene had `improve` changed in those children: a body gene or a brain gene?",
-        "Imagine `Get_Fitness` returns `timeInTheAir`, and `improve` changes a body gene of a child. Is the child's fitness the same as its parent's?",
+        "When `Get_Fitness` returned `timeInTheAir`, on some runs the child had exactly its parent's fitness. Which kind of gene had `improve` changed on those runs: a body gene or a brain gene?",
+        "Imagine `Get_Fitness` returns `timeInTheAir`, and `improve` changes a body gene of the child. Is the child's fitness the same as its parent's?",
         "When you ran the whole program after the reset, which phenotype was the fitness?",
         "Ask your favorite AI to make you think about how to uncouple the simulator from the robot, then couple them again. When you're done, reset: `git restore .`"
       ]

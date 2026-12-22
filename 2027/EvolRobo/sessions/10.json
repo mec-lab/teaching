@@ -40,16 +40,16 @@
     {
       "title": "Wire them up",
       "build": [
-        "When the optimizer creates a child, the child gets both of its parent's numbers.",
+        "When the optimizer creates the child, the child gets both of its parent's numbers.",
         "`improve` changes either the robot's body number or its brain number, chosen at random each time. It changes that number the way it changed the first number before."
       ],
       "run": [
-        "Run the whole program. Each time round the loop, print the parent's two numbers and the child's two numbers, as well as the two fitnesses. Each child differs from its parent in exactly one of its two numbers. Commit and push. Tag your last commit `session-10`, and push the tag."
+        "Run the whole program a few times. Each time, print the parent's two numbers and the child's two numbers, as well as the two fitnesses. The child differs from its parent in exactly one of its two numbers. Commit and push. Tag your last commit `session-10`, and push the tag."
       ],
       "questions": [
-        "When you ran the whole program, in how many of its two numbers did each child differ from its parent?",
-        "Imagine `improve` only ever changes the brain number. Can a child's fitness still differ from its parent's?",
-        "Imagine a child gets its parent's body number, but keeps the random brain number it was created with. `improve` is never called. Is the child's fitness identical to its parent's?",
+        "When you ran the whole program, in how many of its two numbers did the child differ from its parent?",
+        "Imagine `improve` only ever changes the brain number. Can the child's fitness still differ from its parent's?",
+        "Imagine the child gets its parent's body number, but keeps the random brain number it was created with. `improve` is never called. Is the child's fitness identical to its parent's?",
         "Ask your favorite AI to make you think about how to uncouple the body from the brain, then couple them again. When you're done, reset: `git restore .`"
       ]
     }

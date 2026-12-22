@@ -48,15 +48,15 @@
     {
       "title": "Run the whole program",
       "build": [
-        "Each time round the loop, the optimizer prints the parent's three phenotypes and the child's three phenotypes, as well as the two fitnesses."
+        "The optimizer prints the parent's three phenotypes and the child's three phenotypes, as well as the two fitnesses."
       ],
       "run": [
-        "Run the whole program. On every line, each robot's fitness is the same number as its `distanceTravelled`. Commit and push. Tag your last commit `session-12`, and push the tag."
+        "Run the whole program a few times. Each robot's fitness is the same number as its `distanceTravelled`. Commit and push. Tag your last commit `session-12`, and push the tag."
       ],
       "questions": [
         "When you ran the whole program, which of a robot's three phenotypes was the same number as its fitness?",
-        "Imagine `improve` changes a brain gene of a child. Which of `distanceTravelled` and `timeInTheAir` differ between the child and its parent?",
-        "Imagine `improve` changes a body gene of a child. Which of `distanceTravelled` and `timeInTheAir` differ between the child and its parent?",
+        "Imagine `improve` changes a brain gene of the child. Which of `distanceTravelled` and `timeInTheAir` differ between the child and its parent?",
+        "Imagine `improve` changes a body gene of the child. Which of `distanceTravelled` and `timeInTheAir` differ between the child and its parent?",
         "Ask your favorite AI to make you think about how to uncouple the robot from the simulator, then couple them again. When you're done, reset: `git restore .`"
       ]
     }

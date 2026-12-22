@@ -1,0 +1,92 @@
+{
+  "draft": true,
+  "picture": "A robot's body has parts, joints, sensors and motors. This session each is an empty stub, and the four body genes from session 11 move into them, one into each.",
+  "parts": [
+    {
+      "concept": {
+        "term": "Parts",
+        "text": "an empty stub for now. It holds one body gene: part length."
+      },
+      "build": [
+        "Write a part class. For now it is empty: a stub. Create one part on its own. Nothing prints.",
+        "Each robot gets one part, created when the robot is created.",
+        "Move the robot's first body gene out of the robot and into its part. Give it a name that shows how it could modify the part: part length.",
+        "Everything that used that body gene now uses the part length: the optimizer when it sets the parent's genes, the copy, `improve`, and the phenotypes."
+      ],
+      "run": [
+        "Without using the optimizer, create one robot, set each of its ten genes to 1, and hand it to the simulator. Print `distanceTravelled` and `timeInTheAir`: 10000 and 4000, as before.",
+        "Run the whole program. Ten lines print, as at the end of session 15. Commit and push."
+      ],
+      "questions": [
+        "After this part, how many body genes are still held directly by the robot?",
+        "Imagine the part length is 1 and every other gene is 0. What is the robot's `timeInTheAir` after the last time step?",
+        "Ask your favorite AI to quiz you about your code. When you're done, reset: `git restore .`"
+      ]
+    },
+    {
+      "concept": {
+        "term": "Joints",
+        "text": "an empty stub for now. It holds one body gene: joint range."
+      },
+      "build": [
+        "Write a joint class. For now it is empty: a stub. Create one joint on its own. Nothing prints.",
+        "Each robot gets one joint, created when the robot is created.",
+        "Move the robot's second body gene out of the robot and into its joint. Give it a name that shows how it could modify the joint: joint range.",
+        "Everything that used that body gene now uses the joint range: the optimizer when it sets the parent's genes, the copy, `improve`, and the phenotypes."
+      ],
+      "run": [
+        "Without using the optimizer, create one robot, set each of its ten genes to 1, and hand it to the simulator. Print `distanceTravelled` and `timeInTheAir`: 10000 and 4000, as before.",
+        "Run the whole program. Ten lines print, as at the end of session 15. Commit and push."
+      ],
+      "questions": [
+        "Imagine `improve` was never told about the joint range, and can no longer change it. How many of a robot's ten genes can `improve` still change?",
+        "Imagine the copy was never told about the joint range, and every new joint starts with a joint range of zero. The parent's joint range is 0.05. Is the child's joint range the same as its parent's?",
+        "Ask your favorite AI to quiz you about your code, and have it force you to change your code to learn each answer. When you're done, reset: `git restore .`"
+      ]
+    },
+    {
+      "concept": {
+        "term": "Sensors",
+        "text": "an empty stub for now. It holds one body gene: sensing radius."
+      },
+      "build": [
+        "Write a sensor class. For now it is empty: a stub. Create one sensor on its own. Nothing prints.",
+        "Each robot gets one sensor, created when the robot is created.",
+        "Move the robot's third body gene out of the robot and into its sensor. Give it a name that shows how it could modify the sensor: sensing radius.",
+        "Everything that used that body gene now uses the sensing radius: the optimizer when it sets the parent's genes, the copy, `improve`, and the phenotypes."
+      ],
+      "run": [
+        "Without using the optimizer, create one robot, set each of its ten genes to 1, and hand it to the simulator. Print `distanceTravelled` and `timeInTheAir`: 10000 and 4000, as before.",
+        "Run the whole program. Ten lines print, as at the end of session 15. Commit and push."
+      ],
+      "questions": [
+        "Imagine the sensing radius is left out of the phenotypes. A robot's ten genes are all 1. What is its `timeInTheAir` after the last time step?",
+        "Which class sets the parent's sensing radius: the sensor, the robot or the optimizer?",
+        "Ask your favorite AI to quiz you about your code, and have it make you predict before you run anything. When you're done, reset: `git restore .`"
+      ]
+    },
+    {
+      "concept": {
+        "term": "Motors",
+        "text": "an empty stub for now. It holds one body gene: motor strength."
+      },
+      "build": [
+        "Write a motor class. For now it is empty: a stub. Create one motor on its own. Nothing prints.",
+        "Each robot gets one motor, created when the robot is created.",
+        "Move the robot's fourth body gene out of the robot and into its motor. Give it a name that shows how it could modify the motor: motor strength.",
+        "Everything that used that body gene now uses the motor strength: the optimizer when it sets the parent's genes, the copy, `improve`, and the phenotypes."
+      ],
+      "run": [
+        "Without using the optimizer, create one robot, set each of its ten genes to 1, and hand it to the simulator. Print `distanceTravelled` and `timeInTheAir`: 10000 and 4000, as before.",
+        "Run the whole program. Ten lines print, as at the end of session 15. Commit and push. Tag your last commit `session-16`, and push the tag."
+      ],
+      "questions": [
+        "After this part, how many genes does the robot hold directly, and which are they?",
+        "After this part, how many genes are in a robot's genotype?",
+        "Imagine every body gene is 2 and every brain gene is 0. What is the robot's fitness?",
+        "Ask your favorite AI to make you think about how to uncouple the four stubs from the robot, then couple them again. When you're done, reset: `git restore .`"
+      ]
+    }
+  ],
+  "quizIntro": "The quiz at the start of the next class asks questions like these."
+}

@@ -27,30 +27,30 @@
         "text": "genes make up a genotype: all ten of a robot's genes, taken together."
       },
       "build": [
-        "The robot class no longer chooses any random numbers. When the optimizer creates a parent, the optimizer sets each of the parent's ten genes: random and near zero, as before."
+        "The robot class no longer chooses any random numbers. When the optimizer creates the parent, the optimizer sets each of the parent's ten genes: random and near zero, as before."
       ],
       "run": [
-        "Have the optimizer create its ten parents and print each one's genotype, without running the loop. Ten genotypes print. Each is ten numbers near zero, and no two genotypes are the same. Commit and push."
+        "Have the optimizer create the parent and print its genotype, without creating the child. Do this three times. Each time ten numbers near zero print, and no two genotypes are the same. Commit and push."
       ],
       "questions": [
-        "Imagine the optimizer sets every gene of every parent to 1. What is each parent's fitness?",
-        "Imagine the random numbers the optimizer chooses were ten times bigger. Which class would you change: the robot, the simulator or the optimizer?",
+        "Imagine the optimizer sets every gene of the parent to 1. What is the parent's fitness?",
+        "Imagine the random numbers a parent starts with should be ten times bigger. Which class would you change: the robot, the simulator or the optimizer?",
         "Ask your favorite AI to quiz you about your code, and have it make you predict before you run anything. When you're done, reset: `git restore .`"
       ]
     },
     {
       "title": "Wire them up",
       "build": [
-        "When the optimizer creates a child, the optimizer sets each of the child's ten genes to the same value as its parent's.",
+        "When the optimizer creates the child, the optimizer sets each of the child's ten genes to the same value as its parent's.",
         "`improve` changes one of the robot's ten genes, chosen at random each time."
       ],
       "run": [
-        "Run the whole program. Each time round the loop, print the parent's genotype and the child's genotype, as well as the two fitnesses. Each child's genotype differs from its parent's in exactly one gene. Commit and push. Tag your last commit `session-11`, and push the tag."
+        "Run the whole program a few times. Each time, print the parent's genotype and the child's genotype, as well as the two fitnesses. The child's genotype differs from its parent's in exactly one gene. Commit and push. Tag your last commit `session-11`, and push the tag."
       ],
       "questions": [
-        "When you ran the whole program, in how many genes did each child's genotype differ from its parent's?",
-        "Imagine `improve` only ever changes body genes. How many of a child's six brain genes can differ from its parent's?",
-        "Imagine `improve` changes all ten genes of a child instead of one. Is the child's fitness likely to be closer to its parent's, further from it, or neither?",
+        "When you ran the whole program, in how many genes did the child's genotype differ from its parent's?",
+        "Imagine `improve` only ever changes body genes. How many of the child's six brain genes can differ from its parent's?",
+        "Imagine `improve` changes all ten genes of the child instead of one. Is the child's fitness likely to be closer to its parent's, or further from it?",
         "Ask your favorite AI to make you think about how to uncouple the optimizer from the robot, then couple them again. When you're done, reset: `git restore .`"
       ]
     }
