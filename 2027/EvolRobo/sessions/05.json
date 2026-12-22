@@ -15,7 +15,7 @@
       ],
       "questions": [
         "Imagine the optimizer is run twice. How many lines print?",
-        "Which check in a test harness would catch an optimizer that prints nine lines?"
+        "Ask your favorite AI to quiz you about your code."
       ]
     },
     {
@@ -30,7 +30,8 @@
         "Run the simulator on its own: ask it for a number twice, and print both."
       ],
       "questions": [
-        "When you asked the simulator for a number twice, were the two numbers the same?"
+        "When you asked the simulator for a number twice, were the two numbers the same?",
+        "Ask your favorite AI to quiz you about your code, and have it force you to change your code to learn each answer."
       ]
     },
     {
@@ -45,7 +46,8 @@
         "Create one robot on its own. Nothing prints."
       ],
       "questions": [
-        "Imagine creating ten robots, and nothing else. What prints?"
+        "Imagine creating ten robots, and nothing else. What prints?",
+        "Ask your favorite AI to quiz you about your code, and have it make you predict before you run anything."
       ]
     },
     {
@@ -59,9 +61,10 @@
       "questions": [
         "Imagine the optimizer creates three robots instead of ten. How many lines print?",
         "Imagine the optimizer hands each robot to the simulator twice. How many numbers does the simulator hand back?",
-        "Imagine the simulator is deleted. Which of the other two objects can no longer do its job?"
+        "Imagine the simulator is deleted. Which of the other two objects can no longer do its job?",
+        "Ask your favorite AI to make you think about how to uncouple your three objects, then couple them again."
       ]
     }
   ],
-  "quizIntro": "The quiz at the start of the next class asks questions like these. Give them to an AI of your choice and have it quiz you with more like them, on your own code."
+  "quizIntro": "The quiz at the start of the next class asks questions like these."
 }
