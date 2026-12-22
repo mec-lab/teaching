@@ -392,7 +392,8 @@ function renderDay() {
 const guide = document.getElementById("guide"), guideTitle = document.getElementById("guide-title"), guideBody = document.getElementById("guide-body");
 let guideCls = null, guideFrom = null;   // the session whose instructions are open, and the name that opened them
 // A session's file: its entry, null when there is no file (not posted yet), false when it could not be fetched.
-// An entry: picture (text), concepts (list of { term, text }), build (list), quizIntro (text), questions (list).
+// An entry: picture (text), concepts (list of { term, text }), build (list), watch (list: things to try and watch,
+// shown at the end of Build), quizIntro (text), questions (list).
 // Optional: draft (true shows "Draft" by the heading); grad, a whole entry of the same shape for the CS5060 view.
 // Every item is shown with an identifier, session.item (5.9 is session 5, item 9), counted from its position.
 const guides = new Map();
@@ -431,6 +432,7 @@ async function renderGuide() {
   guideBody.replaceChildren(
     el("h3", "Big picture"), items([g.picture].concat(g.concepts)),
     el("h3", "Build"), items(g.build),
+    ...(g.watch ? [el("p", g.watchIntro || "Then try these, and watch what happens."), items(g.watch)] : []),
     el("h3", "Example quiz questions"), el("p", g.quizIntro), items(g.questions));
 }
 function openGuide(cls, from) {

@@ -19,15 +19,20 @@
     "Write three objects: a robot, a simulator, an optimizer.",
     "The optimizer creates ten robots and hands each to the simulator.",
     "The simulator hands back a number: how well that robot did. For now, a random number.",
-    "The optimizer prints each number. No object does another's job.",
+    "The optimizer prints each number, one per line. No object does another's job.",
     "Run it. When ten lines print, upload a screenshot to Brightspace before the next class."
   ],
-  "quizIntro": "The quiz at the start of the next class asks questions like these. Give them to an AI of your choice and have it quiz you with more like them, on your own code.",
+  "watch": [
+    "Run it twice. Compare the two sets of numbers.",
+    "Make the optimizer create three robots, and run it.",
+    "Comment out the line where the simulator hands back its number, and run it. Then put the line back."
+  ],
+  "quizIntro": "The quiz at the start of the next class asks questions like these. Some can be reasoned out. Others ask what you saw when you ran your code. Give them to an AI of your choice and have it quiz you with more like them, on your own code.",
   "questions": [
-    "Imagine the optimizer creates three robots instead of ten. What prints?",
+    "When you ran your program twice, were the ten numbers the same both times?",
+    "Imagine the optimizer creates three robots instead of ten. How many lines print?",
     "Imagine the simulator always hands back 7. What prints?",
-    "Imagine commenting out the line where the simulator hands back its number. What prints?",
-    "Imagine the optimizer hands the same robot to the simulator ten times. Could you tell from the printout?",
-    "Imagine the simulator ignores the robot it is handed and creates one of its own. What changes in the printout?"
+    "Imagine the optimizer hands each robot to the simulator twice. How many numbers does the simulator hand back?",
+    "Imagine the simulator is deleted. Which of the other two objects can no longer do its job?"
   ]
 }
