@@ -35,6 +35,7 @@
     {"term": "genotype", "session": 11},
     {"term": "phenotype", "session": 12},
     {"term": "selection", "session": 14},
-    {"term": "deepcopy", "session": 15}
+    {"term": "deepcopy", "session": 15},
+    {"term": "reproduction", "session": 15}
   ]
 }
