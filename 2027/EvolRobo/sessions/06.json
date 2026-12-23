@@ -1,0 +1,80 @@
+{
+  "draft": true,
+  "picture": "This session your optimizer starts to optimize. It creates robots, improves them over and over, and then stops.",
+  "parts": [
+    {
+      "concept": {
+        "term": "Creation",
+        "text": "gives the optimizer a bunch of random robots to start from."
+      },
+      "build": [
+        "Give your optimizer class a method called `Create_Random_Robots`. It creates ten robots, hands each to the simulator, and prints the number the simulator hands back, one per line.",
+        "The optimizer keeps the ten robots, and the number each one got. The program calls `Create_Random_Robots` once."
+      ],
+      "run": [
+        "Run the program. Ten lines print, as in session 5. Commit and push."
+      ],
+      "questions": [
+        "Imagine the program calls `Create_Random_Robots` twice. How many lines print?",
+        "Imagine the program never calls `Create_Random_Robots`. How many lines print?",
+        "Ask your favorite AI to quiz you about your code. When you're done, reset: `git restore .`"
+      ]
+    },
+    {
+      "concept": {
+        "term": "Improvement",
+        "text": "replaces a robot with a new one, but only if the new one gets a higher number."
+      },
+      "build": [
+        "Give your optimizer class a method called `Improve_Robots`. For each of its ten robots, it creates one new robot and hands it to the simulator. If the new robot's number is higher, the optimizer keeps the new robot and its number in place of the old ones. If not, nothing changes.",
+        "At its end, `Improve_Robots` prints the ten numbers the optimizer now keeps, one per line. The program calls `Create_Random_Robots` once, then `Improve_Robots` once."
+      ],
+      "run": [
+        "Run the program. Twenty lines print. Compare each of the last ten numbers with the number ten lines above it. Commit and push."
+      ],
+      "questions": [
+        "When you compared each of the last ten numbers with the number ten lines above it, was any of them lower?",
+        "Imagine a robot's number is 0.9, and the new robot gets 0.4. Which of the two numbers does `Improve_Robots` print?",
+        "Imagine the program calls `Improve_Robots` three times instead of once. How many lines print?",
+        "Ask your favorite AI to quiz you about your code, and have it make you predict before you run anything. When you're done, reset: `git restore .`"
+      ]
+    },
+    {
+      "concept": {
+        "term": "Iteration",
+        "text": "repeats improvement, over and over."
+      },
+      "build": [
+        "Put the call to `Improve_Robots` in an infinite loop: a loop that never ends. `Create_Random_Robots` is still called once, before the loop."
+      ],
+      "run": [
+        "Run the program. Watch the numbers for a while. The program does not stop. Stop it by hand: click in the terminal and press Ctrl+C. Commit and push."
+      ],
+      "questions": [
+        "When you ran the program with the infinite loop, what made it stop?",
+        "When you watched the numbers for a while, what number did they all get close to?",
+        "Imagine the infinite loop is left running for a day. How many times is `Create_Random_Robots` called?",
+        "Ask your favorite AI to quiz you about your code, and have it force you to change your code to learn each answer. When you're done, reset: `git restore .`"
+      ]
+    },
+    {
+      "concept": {
+        "term": "Termination",
+        "text": "stops the iteration."
+      },
+      "build": [
+        "Change the loop so it is no longer infinite. Give it a termination criterion: the loop ends once `Improve_Robots` has been called ten times."
+      ],
+      "run": [
+        "Run the program. It stops on its own. Commit and push. Tag your last commit `session-6`, and push the tag."
+      ],
+      "questions": [
+        "When you ran the program with the termination criterion, did you have to press Ctrl+C?",
+        "Imagine the loop ends once `Improve_Robots` has been called three times, instead of ten. How many lines print?",
+        "Imagine the loop ends once `Improve_Robots` has been called zero times. How many lines print?",
+        "Ask your favorite AI to quiz you about your termination criterion, and have it ask you for other criteria you could use. When you're done, reset: `git restore .`"
+      ]
+    }
+  ],
+  "quizIntro": "The quiz at the start of the next class asks questions like these."
+}
