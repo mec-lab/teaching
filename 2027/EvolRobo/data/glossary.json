@@ -31,6 +31,7 @@
     {"term": "child", "session": 8},
     {"term": "ground", "session": 9},
     {"term": "gravity", "session": 9},
+    {"term": "hider", "session": 9},
     {"term": "body", "session": 10},
     {"term": "brain", "session": 10},
     {"term": "gene", "session": 11},
