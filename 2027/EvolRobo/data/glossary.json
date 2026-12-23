@@ -16,7 +16,7 @@
     {"term": "gene", "session": 5},
     {"term": "fitness", "session": 5},
     {"term": "creation", "session": 6},
-    {"term": "modification", "session": 6},
+    {"term": "mutation", "session": 6},
     {"term": "iteration", "session": 6},
     {"term": "termination", "session": 6},
     {"term": "generation", "session": 6},
