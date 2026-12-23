@@ -14,6 +14,8 @@
     {"term": "optimizer", "session": 5},
     {"term": "simulator", "session": 5},
     {"term": "robot", "session": 5},
+    {"term": "gene", "session": 5},
+    {"term": "fitness", "session": 5},
     {"term": "creation", "session": 6},
     {"term": "modification", "session": 6},
     {"term": "iteration", "session": 6},
@@ -29,9 +31,7 @@
     {"term": "gravity", "session": 9},
     {"term": "body", "session": 10},
     {"term": "brain", "session": 10},
-    {"term": "gene", "session": 11},
     {"term": "genotype", "session": 11},
-    {"term": "phenotype", "session": 12},
-    {"term": "fitness", "session": 13}
+    {"term": "phenotype", "session": 12}
   ]
 }
