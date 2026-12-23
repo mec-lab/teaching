@@ -23,7 +23,6 @@
     {"term": "problem", "session": 6},
     {"term": "solution", "session": 6},
     {"term": "robot", "session": 7},
-    {"term": "environment", "session": 7},
     {"term": "time step", "session": 7},
     {"term": "block", "session": 7},
     {"term": "hill climber", "session": 8},
