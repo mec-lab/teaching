@@ -1,17 +1,17 @@
 {
   "draft": true,
-  "picture": "This session you build the skeleton of everything that follows. An optimizer creates robots, and a simulator tells it how well each one did.",
+  "picture": "This session you build the skeleton of everything that follows. An optimizer creates a robot, and a simulator tells it how well the robot did.",
   "parts": [
     {
       "concept": {
         "term": "Optimizer",
-        "text": "creates a bunch of robots, and sends each robot in turn to the simulator."
+        "text": "creates a robot, and sends it to the simulator."
       },
       "build": [
-        "Write an optimizer class in GitHub Codespaces. For now it only prints ten lines, one for each robot it will later create."
+        "Write an optimizer class in GitHub Codespaces. For now it only prints one line, for the robot it will later create."
       ],
       "run": [
-        "Run the optimizer on its own. Ten lines print. Commit and push."
+        "Run the optimizer on its own. One line prints. Commit and push."
       ],
       "questions": [
         "Imagine the optimizer is run twice. How many lines print?",
@@ -53,14 +53,14 @@
     {
       "title": "Wire them up",
       "build": [
-        "The optimizer creates ten robots, hands each to the simulator, and prints the number the simulator hands back, one per line. No class does another's job."
+        "The optimizer creates one robot, hands it to the simulator, and prints the number the simulator hands back. No class does another's job."
       ],
       "run": [
-        "Run the whole program. Ten lines print. Commit and push. Tag your last commit `session-5`, and push the tag."
+        "Run the whole program. One line prints. Commit and push. Tag your last commit `session-5`, and push the tag."
       ],
       "questions": [
-        "Imagine the optimizer creates three robots instead of ten. How many lines print?",
-        "Imagine the optimizer hands each robot to the simulator twice. How many numbers does the simulator hand back?",
+        "Imagine the optimizer creates three robots instead of one, and hands each to the simulator. How many lines print?",
+        "Imagine the optimizer hands the robot to the simulator twice. How many numbers does the simulator hand back?",
         "Imagine the simulator is deleted. Which of the other two classes can no longer do its job?",
         "Ask your favorite AI to make you think about how to uncouple your three classes, then couple them again. When you're done, reset: `git restore .`"
       ]
