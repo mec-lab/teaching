@@ -1,0 +1,30 @@
+{
+  "terms": [
+    {"term": "repo", "session": 1},
+    {"term": "commit", "session": 1},
+    {"term": "push", "session": 1},
+    {"term": "revert", "session": 1},
+    {"term": "tag", "session": 1},
+    {"term": "reset", "session": 2},
+    {"term": "class", "session": 3},
+    {"term": "object", "session": 3},
+    {"term": "method", "session": 3},
+    {"term": "test harness", "session": 4},
+    {"term": "optimizer", "session": 5},
+    {"term": "simulator", "session": 5},
+    {"term": "robot", "session": 5},
+    {"term": "creation", "session": 6},
+    {"term": "improvement", "session": 6},
+    {"term": "iteration", "session": 6},
+    {"term": "termination", "session": 6},
+    {"term": "generation", "session": 6},
+    {"term": "simulation", "session": 7},
+    {"term": "environment", "session": 7},
+    {"term": "time step", "session": 7},
+    {"term": "hill climber", "session": 8},
+    {"term": "parent", "session": 8},
+    {"term": "child", "session": 8},
+    {"term": "reproduction", "session": 8},
+    {"term": "selection", "session": 8}
+  ]
+}

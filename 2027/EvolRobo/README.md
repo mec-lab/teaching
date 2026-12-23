@@ -26,3 +26,5 @@ To see the page as of some date, add `?asof=2027-02-03` instead.
 Rule for editing: one person or agent per file at a time. Pull before you push.
 The page loads these files over http, so to view it locally run
 `python3 -m http.server` in this folder and open the address it prints.
+
+`glossary.html` is a two-column table of terms and the coding session that first introduces each. The terms are in `data/glossary.json`: add one line per term.

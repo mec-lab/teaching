@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolutionary robotics: glossary</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+/* The glossary as one plain table. Colours, fonts and the row of links are the same as index.html. */
+:root {
+  --paper: #ffffff;
+  --ink: #16191d;
+  --muted: #5f6770;
+  --rule: #c9ced4;
+  --accent: #1d4f91;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14171a; --ink: #e8eaed; --muted: #9aa3ad; --rule: #454c54; --accent: #8ab4ee; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #14171a; --ink: #e8eaed; --muted: #9aa3ad; --rule: #454c54; --accent: #8ab4ee; color-scheme: dark;
+}
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); }
+header { padding: 14px 20px; font-size: 14px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+nav a { color: var(--muted); text-decoration: none; padding-bottom: 2px; border-bottom: 1.5px solid transparent; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+nav a:focus-visible, td a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+main { padding: 10px 20px 40px; }
+h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#times { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+.num { font-family: var(--font-num); font-size: 12px; color: var(--muted); }
+table { border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+th, td { text-align: left; vertical-align: baseline; padding: 7px 26px 7px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 13px; font-weight: 400; color: var(--muted); white-space: nowrap; }
+th:last-child, td:last-child { padding-right: 0; }
+td.n { text-align: right; padding-left: 10px; padding-right: 16px; }
+th.n { padding-left: 10px; padding-right: 16px; text-align: right; }
+td.date { white-space: nowrap; }
+td a { color: var(--ink); text-decoration-color: var(--rule); text-underline-offset: 3px; }
+td a:hover { color: var(--accent); }
+.quiet, .same { color: var(--muted); }
+.same { font-size: 13px; }
+/* The next class: a thin line down the left edge of its row, and its number and date in ink. */
+tr.next td.n { box-shadow: inset 2px 0 0 var(--accent); }
+tr.next .num { color: var(--ink); }
+th button { font: inherit; color: inherit; background: none; border: 0; border-bottom: 1.5px solid transparent; padding: 0 0 2px; cursor: pointer; }
+th button:hover { color: var(--ink); }
+th button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+th button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="View">
+  <a href="./#lectures">Lectures</a>
+  <a href="./#coding">Coding (CS3060)</a>
+  <a href="./#coding-grad">Coding (CS5060)</a>
+  <a href="schedule.html">Schedule</a>
+  <a href="glossary.html" aria-current="page">Glossary</a>
+</nav>
+</header>
+<main>
+<h1>Glossary</h1>
+<table id="table"></table>
+</main>
+
+<script type="module">
+// Nothing about the terms is written here.
+//   data/glossary.json   terms: each has a term and the number of the coding session that first introduces it
+//   data/coding.json     sessions: the name of each coding session
+// To add a term, add one line to data/glossary.json. The reader sorts the table by term or by session.
+
+// ?preview and ?asof stay in the address when going to the other pages.
+document.querySelectorAll("nav a").forEach(a => {
+  const [path, hash] = a.getAttribute("href").split("#");
+  a.setAttribute("href", path + location.search + (hash ? "#" + hash : ""));
+});
+
+async function load(file) {
+  const r = await fetch(file, { cache: "no-cache" });
+  if (!r.ok) throw new Error(file + ": " + r.status);
+  return r.json();
+}
+let GLOSSARY, CODING;
+try {
+  [GLOSSARY, CODING] = await Promise.all(["data/glossary.json", "data/coding.json"].map(load));
+} catch (e) {
+  document.querySelector("main").append("The glossary could not be loaded. Try reloading the page.");
+  throw e;
+}
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const byTerm = (a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" });
+const SORTS = { term: byTerm, session: (a, b) => a.session - b.session || byTerm(a, b) };
+
+// The two headings are buttons: one sorts by term, the other by session. The one in use is underlined.
+const thead = el("thead"), tbody = el("tbody"), hr = el("tr"), buttons = {};
+[["term", "Term"], ["session", "First introduced in"]].forEach(([key, text]) => {
+  const th = el("th"), b = el("button", text);
+  th.scope = "col"; b.type = "button"; b.onclick = () => show(key);
+  buttons[key] = b; th.append(b); hr.append(th);
+});
+thead.append(hr);
+function show(key) {
+  for (const k in buttons) {
+    buttons[k].setAttribute("aria-pressed", String(k === key));
+    buttons[k].parentNode.setAttribute("aria-sort", k === key ? "ascending" : "none");
+  }
+  tbody.replaceChildren(...GLOSSARY.terms.slice().sort(SORTS[key]).map(t => {
+    const tr = el("tr"), td = el("td"), s = CODING.sessions[t.session] || {};
+    td.append(el("span", String(t.session), "num"), " " + (s.name || ""));
+    tr.append(el("td", t.term), td);
+    return tr;
+  }));
+}
+document.getElementById("table").append(thead, tbody);
+show("term");
+</script>
+</body>
+</html>
