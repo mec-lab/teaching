@@ -535,6 +535,11 @@ function route() {
   if (found === null) update(false); else reveal(found, false);   // keep the found class found in the new view
 }
 addEventListener("hashchange", route);
+// ?session=6 in the address opens the tree at that session, marked as found (the glossary links here).
+{
+  const n = Number(new URLSearchParams(location.search).get("session"));
+  if (byN.has(n)) found = n;
+}
 route();
 addEventListener("resize", () => update(false));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {

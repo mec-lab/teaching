@@ -43,7 +43,8 @@ th:last-child, td:last-child { padding-right: 0; }
 td.n { text-align: right; padding-left: 10px; padding-right: 16px; }
 th.n { padding-left: 10px; padding-right: 16px; text-align: right; }
 td.date { white-space: nowrap; }
-td a { color: var(--ink); text-decoration-color: var(--rule); text-underline-offset: 3px; }
+td a { color: var(--ink); text-decoration: none; }
+td a.num { color: var(--muted); }
 td a:hover { color: var(--accent); }
 .quiet, .same { color: var(--muted); }
 .same { font-size: 13px; }
@@ -74,7 +75,6 @@ th button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px;
 <script type="module">
 // Nothing about the terms is written here.
 //   data/glossary.json   terms: each has a term and the number of the coding session that first introduces it
-//   data/coding.json     sessions: the name of each coding session
 // To add a term, add one line to data/glossary.json. The reader sorts the table by term or by session.
 
 // ?preview and ?asof stay in the address when going to the other pages.
@@ -88,9 +88,9 @@ async function load(file) {
   if (!r.ok) throw new Error(file + ": " + r.status);
   return r.json();
 }
-let GLOSSARY, CODING;
+let GLOSSARY;
 try {
-  [GLOSSARY, CODING] = await Promise.all(["data/glossary.json", "data/coding.json"].map(load));
+  GLOSSARY = await load("data/glossary.json");
 } catch (e) {
   document.querySelector("main").append("The glossary could not be loaded. Try reloading the page.");
   throw e;
@@ -101,7 +101,7 @@ const SORTS = { term: byTerm, session: (a, b) => a.session - b.session || byTerm
 
 // The two headings are buttons: one sorts by term, the other by session. The one in use is underlined.
 const thead = el("thead"), tbody = el("tbody"), hr = el("tr"), buttons = {};
-[["term", "Term"], ["session", "First introduced in"]].forEach(([key, text]) => {
+[["term", "Term"], ["session", "Session"]].forEach(([key, text]) => {
   const th = el("th"), b = el("button", text);
   th.scope = "col"; b.type = "button"; b.onclick = () => show(key);
   buttons[key] = b; th.append(b); hr.append(th);
@@ -113,9 +113,14 @@ function show(key) {
     buttons[k].parentNode.setAttribute("aria-sort", k === key ? "ascending" : "none");
   }
   tbody.replaceChildren(...GLOSSARY.terms.slice().sort(SORTS[key]).map(t => {
-    const tr = el("tr"), td = el("td"), s = CODING.sessions[t.session] || {};
-    td.append(el("span", String(t.session), "num"), " " + (s.name || ""));
-    tr.append(el("td", t.term), td);
+    // Both the term and the number go to that session's node in the coding tree: the CS3060 tree,
+    // unless the term is marked "grad": true in data/glossary.json (a term only CS5060 meets).
+    const q = new URLSearchParams(location.search); q.set("session", t.session);
+    const href = "./?" + q + "#" + (t.grad ? "coding-grad" : "coding");
+    const link = (text, cls) => { const a = el("a", text, cls); a.href = href; return a; };
+    const tr = el("tr"), term = el("td"), td = el("td");
+    term.append(link(t.term)); td.append(link(String(t.session), "num"));
+    tr.append(term, td);
     return tr;
   }));
 }
