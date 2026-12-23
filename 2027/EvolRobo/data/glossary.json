@@ -29,6 +29,8 @@
     {"term": "ground", "session": 9},
     {"term": "gravity", "session": 9},
     {"term": "body", "session": 10},
-    {"term": "brain", "session": 10}
+    {"term": "brain", "session": 10},
+    {"term": "gene", "session": 11},
+    {"term": "genotype", "session": 11}
   ]
 }
