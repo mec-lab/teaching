@@ -23,11 +23,6 @@
     {"term": "time step", "session": 7},
     {"term": "hill climber", "session": 8},
     {"term": "parent", "session": 8},
-    {"term": "child", "session": 8},
-    {"term": "genotype", "session": 8},
-    {"term": "phenotype", "session": 8},
-    {"term": "fitness", "session": 8},
-    {"term": "reproduction", "session": 8},
-    {"term": "selection", "session": 8}
+    {"term": "child", "session": 8}
   ]
 }
