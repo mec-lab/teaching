@@ -40,6 +40,8 @@
     {"term": "part", "session": 16},
     {"term": "joint", "session": 16},
     {"term": "sensor", "session": 16},
-    {"term": "motor", "session": 16}
+    {"term": "motor", "session": 16},
+    {"term": "neuron", "session": 17},
+    {"term": "synapse", "session": 17}
   ]
 }
