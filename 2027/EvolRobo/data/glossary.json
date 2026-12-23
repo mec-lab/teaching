@@ -21,6 +21,8 @@
     {"term": "iteration", "session": 6},
     {"term": "termination", "session": 6},
     {"term": "generation", "session": 6},
+    {"term": "problem", "session": 6},
+    {"term": "solution", "session": 6},
     {"term": "environment", "session": 7},
     {"term": "time step", "session": 7},
     {"term": "block", "session": 7},
