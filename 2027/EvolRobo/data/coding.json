@@ -10,7 +10,7 @@
     "6": {"name":"Optimizers"},
     "7": {"name":"Simulated robots"},
     "8": {"name":"Hill Climber","grad":"Gradient descent"},
-    "9": {"name":"Simulation (MuJoCo)","grad":"Simulation (diff-taichi)"},
+    "9": {"name":"Simulator (MuJoCo)","grad":"Simulation (diff-taichi)"},
     "10": {"name":"Robot"},
     "11": {"name":"Genotype","grad":"Parameterization"},
     "12": {"name":"Phenotype","grad":"Forward pass"},
