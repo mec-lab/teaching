@@ -36,6 +36,10 @@
     {"term": "phenotype", "session": 12},
     {"term": "selection", "session": 14},
     {"term": "deepcopy", "session": 15},
-    {"term": "reproduction", "session": 15}
+    {"term": "reproduction", "session": 15},
+    {"term": "part", "session": 16},
+    {"term": "joint", "session": 16},
+    {"term": "sensor", "session": 16},
+    {"term": "motor", "session": 16}
   ]
 }
