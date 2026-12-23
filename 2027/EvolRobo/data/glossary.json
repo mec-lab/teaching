@@ -9,6 +9,7 @@
     {"term": "class", "session": 3},
     {"term": "object", "session": 3},
     {"term": "method", "session": 3},
+    {"term": "constructor", "session": 3},
     {"term": "test harness", "session": 4},
     {"term": "optimizer", "session": 5},
     {"term": "simulator", "session": 5},
