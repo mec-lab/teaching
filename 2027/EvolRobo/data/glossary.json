@@ -22,8 +22,13 @@
     {"term": "simulation", "session": 7},
     {"term": "environment", "session": 7},
     {"term": "time step", "session": 7},
+    {"term": "block", "session": 7},
     {"term": "hill climber", "session": 8},
     {"term": "parent", "session": 8},
-    {"term": "child", "session": 8}
+    {"term": "child", "session": 8},
+    {"term": "ground", "session": 9},
+    {"term": "gravity", "session": 9},
+    {"term": "body", "session": 10},
+    {"term": "brain", "session": 10}
   ]
 }
